@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { NAV_LINKS, PERSONAL_INFO } from "@/data/portfolio";
+import { useHash } from "@/hooks/useHash";
 
 export default function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
+  const hash = useHash();
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
   const closeMenu = () => setIsOpen(false);
@@ -33,17 +35,24 @@ export default function MobileNav() {
             <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest mb-4">
               // NAVIGATION
             </p>
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.id}
-                href={link.href}
-                onClick={closeMenu}
-                className="flex items-center justify-between rounded-xl border border-neutral-800/50 bg-neutral-900/30 p-3.5 text-base font-medium text-neutral-200 transition hover:border-neutral-700 hover:bg-neutral-900 hover:text-white"
-              >
-                <span>{link.label}</span>
-                <ArrowUpRight size={16} className="text-neutral-500" />
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = hash === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  onClick={closeMenu}
+                  className={`flex items-center justify-between rounded-xl border p-3.5 text-base font-medium transition ${
+                    isActive
+                      ? "border-blue-500/50 bg-blue-500/10 text-blue-400"
+                      : "border-neutral-800/50 bg-neutral-900/30 text-neutral-200 hover:border-neutral-700 hover:bg-neutral-900 hover:text-white"
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  <ArrowUpRight size={16} className={isActive ? "text-blue-400" : "text-neutral-500"} />
+                </a>
+              );
+            })}
           </nav>
 
           <div className="pt-6 border-t border-neutral-800">

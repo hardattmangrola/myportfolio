@@ -14,17 +14,24 @@ export const PERSONAL_INFO = {
   shortName: "Hardatt",
   initials: "H.",
   role: "Computer Science Student & Developer",
-  subtitles: [
-    "Computer Science Student.",
-    "Problem Solver.",
-    "Tech Enthusiast.",
-  ],
+  // subtitles: [
+  //   "Computer Science Student.",
+  //   "Problem Solver.",
+  //   "Tech Enthusiast.",
+  // ],
   heroTitle: "I build thoughtful web experiences with modern tools and clean architecture.",
   heroDescription:
     "I'm a computer science student crafting fast, accessible products, robust backend services, and polished interactive interfaces.",
   email: "hello@hardatt.dev",
   copyrightYear: 2026,
 };
+
+export const SOCIALS = [
+  { platform: "Email", url: "mailto:hardattmangrola55@gmail.com" },
+  { platform: "GitHub", url: "https://github.com/hardattmangrola" },
+  { platform: "LinkedIn", url: "https://www.linkedin.com/in/hardattsinhmangrola/" },
+  { platform: "X", url: "https://x.com/hardattdotdev" },
+];
 
 export const NAV_LINKS = [
   { id: "hero", label: "00. Home", href: "#hero" },
@@ -39,14 +46,8 @@ export const EXPERIENCES = [
   {
     role: "Backend Intern",
     company: "Blink Analytics",
-    period: "2025 - Present",
+    period: "2026 - Present",
     description: "Built REST APIs, optimized database queries, and implemented caching.",
-  },
-  {
-    role: "Open Source Contributor",
-    company: "Dev Community",
-    period: "2024 - 2025",
-    description: "Contributed to open source developer tools and web libraries.",
   },
 ];
 
@@ -89,6 +90,9 @@ export const PROJECTS = [
       "A platform for developers to connect, collaborate, share code snippets, and grow together.",
     icon: Code2,
     tags: ["Next.js", "TypeScript", "Tailwind"],
+    image: "/placeholder.png",
+    github: "https://github.com",
+    live: "https://example.com"
   },
   {
     title: "QueryCraft",
@@ -96,6 +100,8 @@ export const PROJECTS = [
       "SQL query builder and visual optimizer that helps developers write and debug queries fast.",
     icon: Database,
     tags: ["React", "Node.js", "PostgreSQL"],
+    image: "/placeholder.png",
+    github: "https://github.com"
   },
   {
     title: "InsightHub",
@@ -103,6 +109,8 @@ export const PROJECTS = [
       "Real-time analytics dashboard for visualizing complex data metrics and generating insights.",
     icon: BarChart3,
     tags: ["Next.js", "Chart.js", "Python"],
+    image: "/placeholder.png",
+    github: "https://github.com"
   },
   {
     title: "AlgoArena",
@@ -110,5 +118,8 @@ export const PROJECTS = [
       "Interactive DSA practice platform with competitive coding problems and code execution editor.",
     icon: TerminalSquare,
     tags: ["C++", "React", "Docker"],
+    image: "/placeholder.png",
+    github: "https://github.com",
+    live: "https://example.com"
   },
 ];

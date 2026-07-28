@@ -29,6 +29,9 @@ export default function Projects() {
             description={project.description}
             Icon={project.icon}
             tags={project.tags}
+            image={project.image}
+            github={project.github}
+            live={project.live}
           />
         ))}
       </div>

@@ -1,41 +1,32 @@
 "use client";
 
-import { ArrowRight, Mail, Globe, Code2 } from "lucide-react";
-import { PERSONAL_INFO } from "@/data/portfolio";
+import { ArrowRight, Mail } from "lucide-react";
+import { PERSONAL_INFO, SOCIALS } from "@/data/portfolio";
+import { GitHubCalendar } from "react-github-calendar";
 
-function GithubIcon({ size = 18 }: { size?: number }) {
+function GitHubIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 19c-4.3 1.3-4.3-2.5-6-3" />
+      <path d="M15 22v-3.9a3.2 3.2 0 0 0-.9-2.5c3-.3 6.2-1.4 6.2-6.4a4.9 4.9 0 0 0-1.3-3.4 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.3 0C6.1 2.2 5 2.5 5 2.5a4.5 4.5 0 0 0-.1 3.3 4.9 4.9 0 0 0-1.3 3.4c0 5 3.2 6.1 6.2 6.4a3.2 3.2 0 0 0-.9 2.5V22" />
     </svg>
   );
 }
 
-function LinkedinIcon({ size = 18 }: { size?: number }) {
+function LinkedInIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6.94 8.5a1.56 1.56 0 1 0 0-3.12 1.56 1.56 0 0 0 0 3.12Z" />
+      <path d="M5.5 9.8h2.88V18H5.5z" />
+      <path d="M10.7 9.8h2.76v1.14h.04c.38-.72 1.32-1.48 2.72-1.48 2.91 0 3.45 1.92 3.45 4.4V18H17.3v-7.2c0-1.72-.03-3.93-2.39-3.93-2.4 0-2.77 1.87-2.77 3.8V18H10.7z" />
+    </svg>
+  );
+}
+
+function XIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M18 5h2l-6.4 7.3L21 19h-4.8l-3.7-4.8L7.8 19H5.8l6.9-7.8L3 5h4.9l3.4 4.5L18 5Z" />
     </svg>
   );
 }
@@ -102,24 +93,51 @@ export default function Hero() {
 
         {/* Social Icons */}
         <div className="ml-auto flex items-center gap-3 pt-2 sm:pt-0">
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-800 text-neutral-400 transition hover:border-neutral-600 hover:text-white"
-            aria-label="GitHub"
-          >
-            <GithubIcon size={18} />
-          </a>
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-800 text-neutral-400 transition hover:border-neutral-600 hover:text-white"
-            aria-label="LinkedIn"
-          >
-            <LinkedinIcon size={18} />
-          </a>
+          {SOCIALS.map((social) => {
+            const renderIcon = () => {
+              switch (social.platform.toLowerCase()) {
+                case "github":
+                  return <GitHubIcon size={18} />;
+                case "linkedin":
+                  return <LinkedInIcon size={18} />;
+                case "x":
+                  return <XIcon size={18} />;
+                default:
+                  return <Mail size={18} />;
+              }
+            };
+
+            return (
+              <a
+                key={social.platform}
+                href={social.url}
+                target={social.platform !== "Email" ? "_blank" : undefined}
+                rel={social.platform !== "Email" ? "noopener noreferrer" : undefined}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-800 text-neutral-400 transition hover:border-neutral-600 hover:text-white"
+                aria-label={social.platform}
+              >
+                {renderIcon()}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Github Contribution Graph */}
+      <div className="mt-12 pt-8 border-t border-neutral-800/80">
+        <p className="mb-6 text-xs font-mono tracking-[0.3em] text-neutral-500 uppercase">
+          // CONTRIBUTIONS
+        </p>
+        <div className="rounded-2xl border border-neutral-800 bg-neutral-900/20 p-4 sm:p-6 flex justify-center overflow-x-auto no-scrollbar" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+          <div className="min-w-fit">
+            <GitHubCalendar 
+              username="hardattmangrola" 
+              colorScheme="dark"
+              fontSize={12}
+              blockSize={11}
+              blockMargin={4}
+            />
+          </div>
         </div>
       </div>
     </section>

@@ -5,15 +5,30 @@ import About from "../about/About";
 import Services from "../services/Services";
 import Projects from "../projects/Projects";
 import RightSidebar from "./RightSidebar";
+import { useHash } from "@/hooks/useHash";
 
 export default function MainGrid() {
+  const hash = useHash();
+
+  const renderContent = () => {
+    switch (hash) {
+      case "about":
+        return <About />;
+      case "services":
+        return <Services />;
+      case "projects":
+        return <Projects />;
+      case "hero":
+      default:
+        return <Hero />;
+    }
+  };
   return (
     <div className="flex-1 min-w-0">
-      <Hero />
-      <About />
-      <Services />
-      <Projects />
-      <RightSidebar isMobile={true} />
+      {renderContent()}
+      <div className="block xl:hidden mt-12">
+        <RightSidebar isMobile={true} />
+      </div>
     </div>
   );
 }

@@ -1,75 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import {
-  Noto_Sans_Devanagari,
-  Noto_Sans_Arabic,
-  Noto_Sans_JP,
-  Noto_Sans_KR,
-  Noto_Sans_SC,
-  Noto_Sans_Tamil,
-  Noto_Sans_Gujarati,
-} from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-/* Multilingual fonts for the welcome animation */
-const notoDevanagari = Noto_Sans_Devanagari({
-  weight: ["300", "400"],
-  subsets: ["devanagari"],
-  display: "swap",
-  variable: "--font-noto-devanagari",
-});
-
-const notoArabic = Noto_Sans_Arabic({
-  weight: ["300", "400"],
-  subsets: ["arabic"],
-  display: "swap",
-  variable: "--font-noto-arabic",
-});
-
-const notoJP = Noto_Sans_JP({
-  weight: ["300", "400"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-noto-jp",
-});
-
-const notoKR = Noto_Sans_KR({
-  weight: ["300", "400"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-noto-kr",
-});
-
-const notoSC = Noto_Sans_SC({
-  weight: ["300", "400"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-noto-sc",
-});
-
-const notoTamil = Noto_Sans_Tamil({
-  weight: ["300", "400"],
-  subsets: ["tamil"],
-  display: "swap",
-  variable: "--font-noto-tamil",
-});
-
-const notoGujarati = Noto_Sans_Gujarati({
-  weight: ["300", "400"],
-  subsets: ["gujarati"],
-  display: "swap",
-  variable: "--font-noto-gujarati",
-});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -82,10 +12,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${notoDevanagari.variable} ${notoArabic.variable} ${notoJP.variable} ${notoKR.variable} ${notoSC.variable} ${notoTamil.variable} ${notoGujarati.variable} h-full antialiased`}
-    >
+    <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
