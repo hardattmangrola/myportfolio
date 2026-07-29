@@ -51,13 +51,41 @@ export const EXPERIENCES = [
   },
 ];
 
-export const SKILLS = [
-  { name: "C++", percentage: 92 },
-  { name: "Python", percentage: 88 },
-  { name: "React / Next.js", percentage: 90 },
-  { name: "TypeScript", percentage: 85 },
-  { name: "SQL & Databases", percentage: 86 },
-  { name: "Node.js", percentage: 84 },
+export type SkillCategory = "frontend" | "backend" | "tools";
+
+export const SKILL_FILTERS: { id: "all" | SkillCategory; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "frontend", label: "Frontend" },
+  { id: "backend", label: "Backend" },
+  { id: "tools", label: "Tools" },
+];
+
+export const SKILLS_LIST: { name: string; category: SkillCategory; icon?: string }[] = [
+  { name: "C++", category: "backend", icon: "cplusplus" },
+  { name: "C", category: "backend", icon: "c" },
+  { name: "Python", category: "backend", icon: "python" },
+  { name: "Java", category: "backend", icon: "openjdk" },
+  { name: "JavaScript", category: "frontend", icon: "javascript" },
+  { name: "TypeScript", category: "frontend", icon: "typescript" },
+  { name: "Node.js", category: "backend", icon: "nodedotjs" },
+  { name: "Express.js", category: "backend", icon: "express" },
+  { name: "FastAPI", category: "backend", icon: "fastapi" },
+  { name: "React", category: "frontend", icon: "react" },
+  { name: "Next.js", category: "frontend", icon: "nextdotjs" },
+  { name: "LangChain", category: "backend", icon: "langchain" },
+  { name: "PyTorch", category: "backend", icon: "pytorch" },
+  { name: "PostgreSQL", category: "backend", icon: "postgresql" },
+  { name: "MySQL", category: "backend", icon: "mysql" },
+  { name: "MongoDB", category: "backend", icon: "mongodb" },
+  { name: "Pinecone (Vector Database)", category: "backend", icon: "pinecone" },
+  { name: "Amazon Web Services (AWS)", category: "tools", icon: "amazonwebservices" },
+  { name: "Google Cloud Platform (GCP)", category: "tools", icon: "googlecloud" },
+  { name: "Docker", category: "tools", icon: "docker" },
+  { name: "Kubernetes", category: "tools", icon: "kubernetes" },
+  { name: "Git", category: "tools", icon: "git" },
+  { name: "GitHub", category: "tools", icon: "github" },
+  { name: "Postman", category: "tools", icon: "postman" },
+  { name: "Figma", category: "tools", icon: "figma" },
 ];
 
 export const SERVICES = [

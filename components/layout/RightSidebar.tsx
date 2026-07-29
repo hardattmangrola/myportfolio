@@ -1,7 +1,7 @@
 "use client";
 
-import { EXPERIENCES, SKILLS, SOCIALS } from "@/data/portfolio";
-import { Briefcase, Wrench, Mail } from "lucide-react";
+import { EXPERIENCES, SOCIALS } from "@/data/portfolio";
+import { Briefcase, Mail } from "lucide-react";
 
 function GitHubIcon({ size = 22 }: { size?: number }) {
   return (
@@ -70,32 +70,6 @@ export default function RightSidebar({ isMobile = false }: { isMobile?: boolean 
               </div>
               <p className="text-sm text-neutral-400 mt-1">{exp.company}</p>
               <p className="text-xs text-neutral-500 mt-2 leading-relaxed">{exp.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Skills Section */}
-      <section id="skills" className="mt-12">
-        <div className="flex items-center gap-2 mb-6 text-xs font-mono tracking-[0.2em] text-neutral-500 uppercase">
-          <Wrench size={14} />
-          <span>// SKILLS</span>
-        </div>
-
-        <div className="space-y-4">
-          {SKILLS.map((skill) => (
-            <div key={skill.name} className="group">
-              <div className="flex justify-between text-sm">
-                <span className="text-neutral-300 font-medium">{skill.name}</span>
-                <span className="text-neutral-500 font-mono text-xs">{skill.percentage}%</span>
-              </div>
-
-              <div className="mt-2 h-[4px] w-full rounded-full bg-neutral-800/80 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-white transition-all duration-700 ease-out"
-                  style={{ width: `${skill.percentage}%` }}
-                />
-              </div>
             </div>
           ))}
         </div>

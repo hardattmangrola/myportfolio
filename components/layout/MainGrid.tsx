@@ -4,6 +4,7 @@ import Hero from "../hero/Hero";
 import About from "../about/About";
 import Services from "../services/Services";
 import Projects from "../projects/Projects";
+import Skills from "../skills/Skills";
 import RightSidebar from "./RightSidebar";
 import { useHash } from "@/hooks/useHash";
 
@@ -18,6 +19,8 @@ export default function MainGrid() {
         return <Services />;
       case "projects":
         return <Projects />;
+      case "skills":
+        return <Skills />;
       case "hero":
       default:
         return <Hero />;
