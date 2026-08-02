@@ -23,7 +23,7 @@ export default function Sidebar() {
         <div className="my-4 w-[120px] overflow-hidden rounded-xl border border-neutral-700 bg-neutral-900/50 2xl:w-[130px]">
           <Image
             src="/me.jpg"
-            alt="Hardatt Mangrola"
+            alt="Hardattsinh Mangrola"
             width={130}
             height={130}
             className="h-auto w-full object-cover"
@@ -40,6 +40,15 @@ export default function Sidebar() {
             Mangrola.
           </span>
         </h2>
+
+        <blockquote className="mt-6 border-l-2 border-neutral-700 pl-3">
+          <p className="text-xs leading-relaxed text-neutral-500 italic">
+            &ldquo;What I cannot create, I do not understand.&rdquo;
+          </p>
+          <cite className="mt-1.5 block font-mono text-[10px] text-neutral-600 not-italic">
+            — Richard Feynman
+          </cite>
+        </blockquote>
       </div>
 
       <div className="mt-6">
@@ -61,7 +70,7 @@ export default function Sidebar() {
         </nav>
 
         <p className="mt-8 font-mono text-xs text-neutral-600">
-          © {PERSONAL_INFO.copyrightYear} {PERSONAL_INFO.name}
+          Built with ❤️, ☕, and countless commits.
         </p>
       </div>
     </aside>

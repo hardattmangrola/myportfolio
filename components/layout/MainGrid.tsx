@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import Hero from "../hero/Hero";
 import About from "../about/About";
-import Services from "../services/Services";
 import Projects from "../projects/Projects";
 import Experience from "../experience/Experience";
 import Skills from "../skills/Skills";
@@ -22,9 +21,8 @@ export default function MainGrid() {
   const renderContent = () => {
     switch (hash) {
       case "about":
-        return <About />;
       case "services":
-        return <Services />;
+        return <About />;
       case "projects":
         return <Projects />;
       case "experience":

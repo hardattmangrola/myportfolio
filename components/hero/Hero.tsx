@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, FileText, Mail } from "lucide-react";
 import { PERSONAL_INFO, SOCIALS } from "@/data/portfolio";
 import { GitHubCalendar } from "react-github-calendar";
 
@@ -39,6 +39,25 @@ function LinkedInIcon({ size = 18 }: { size?: number }) {
       <path d="M6.94 8.5a1.56 1.56 0 1 0 0-3.12 1.56 1.56 0 0 0 0 3.12Z" />
       <path d="M5.5 9.8h2.88V18H5.5z" />
       <path d="M10.7 9.8h2.76v1.14h.04c.38-.72 1.32-1.48 2.72-1.48 2.91 0 3.45 1.92 3.45 4.4V18H17.3v-7.2c0-1.72-.03-3.93-2.39-3.93-2.4 0-2.77 1.87-2.77 3.8V18H10.7z" />
+    </svg>
+  );
+}
+
+function YouTubeIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+      <path d="m10 15 5-3-5-3z" />
     </svg>
   );
 }
@@ -85,33 +104,6 @@ export default function Hero() {
         {PERSONAL_INFO.heroTitle}
       </h1>
 
-      {/* Subtitle */}
-      <p className="mt-6 max-w-2xl text-base leading-relaxed text-neutral-400 sm:text-lg sm:leading-8">
-        {PERSONAL_INFO.heroDescription}
-      </p>
-
-      {/* Hero Stats */}
-      <div className="mt-8 grid grid-cols-2 gap-4 border-y border-neutral-800/80 py-6 sm:grid-cols-3 sm:gap-6">
-        <div>
-          <div className="text-2xl font-bold text-white sm:text-3xl">2+</div>
-          <div className="mt-1 font-mono text-xs text-neutral-500 uppercase">
-            Years Coding
-          </div>
-        </div>
-        <div>
-          <div className="text-2xl font-bold text-white sm:text-3xl">15+</div>
-          <div className="mt-1 font-mono text-xs text-neutral-500 uppercase">
-            Projects Built
-          </div>
-        </div>
-        <div className="col-span-2 sm:col-span-1">
-          <div className="text-2xl font-bold text-white sm:text-3xl">CS</div>
-          <div className="mt-1 font-mono text-xs text-neutral-500 uppercase">
-            Undergrad Student
-          </div>
-        </div>
-      </div>
-
       {/* CTA Buttons */}
       <div className="mt-8 flex flex-wrap items-center gap-4">
         <a
@@ -123,11 +115,13 @@ export default function Hero() {
         </a>
 
         <a
-          href={`mailto:${PERSONAL_INFO.email}`}
+          href={PERSONAL_INFO.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="flex items-center gap-2 rounded-full border border-neutral-700 bg-neutral-900/50 px-5 py-2.5 text-sm font-medium text-white transition-all hover:border-neutral-500 hover:bg-neutral-800 active:scale-[0.98]"
         >
-          <Mail size={16} className="text-neutral-400" />
-          Let's talk
+          <FileText size={16} className="text-neutral-400" />
+          Resume
         </a>
 
         {/* Social Icons */}
@@ -137,6 +131,8 @@ export default function Hero() {
               switch (social.platform.toLowerCase()) {
                 case "github":
                   return <GitHubIcon size={18} />;
+                case "youtube":
+                  return <YouTubeIcon size={18} />;
                 case "linkedin":
                   return <LinkedInIcon size={18} />;
                 case "x":
@@ -169,7 +165,7 @@ export default function Hero() {
       {/* Github Contribution Graph */}
       <div className="mt-12 border-t border-neutral-800/80 pt-8">
         <p className="mb-6 font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase">
-          // CONTRIBUTIONS
+          // Github Contributions
         </p>
         <div
           className="no-scrollbar flex justify-center overflow-x-auto rounded-2xl border border-neutral-800 bg-neutral-900/20 p-4 sm:p-6"

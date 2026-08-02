@@ -1,8 +1,8 @@
 import { Code2, Database, ChartColumn, Terminal } from "lucide-react";
 
 export const PERSONAL_INFO = {
-  name: "Hardatt Mangrola",
-  shortName: "Hardatt",
+  name: "Hardattsinh Mangrola",
+  shortName: "Hardattsinh",
   initials: "H.",
   role: "Computer Science Student & Developer",
   // subtitles: [
@@ -15,12 +15,18 @@ export const PERSONAL_INFO = {
   heroDescription:
     "I'm a computer science student crafting fast, accessible products, robust backend services, and polished interactive interfaces.",
   email: "hello@hardatt.dev",
+  resumeUrl:
+    "https://drive.google.com/file/d/1p7jfctgM8An1lVM1pQrs1FmKOpGfoEOp/view",
   copyrightYear: 2026,
 };
 
 export const SOCIALS = [
   { platform: "Email", url: "mailto:hardattmangrola55@gmail.com" },
   { platform: "GitHub", url: "https://github.com/hardattmangrola" },
+  {
+    platform: "YouTube",
+    url: "https://www.youtube.com/@hardattmangrola6492",
+  },
   {
     platform: "LinkedIn",
     url: "https://www.linkedin.com/in/hardattsinhmangrola/",
@@ -29,9 +35,8 @@ export const SOCIALS = [
 ];
 
 export const NAV_LINKS = [
-  { id: "hero", label: "00. Home", href: "#hero" },
-  { id: "about", label: "01. About", href: "#about" },
-  { id: "services", label: "02. Services", href: "#services" },
+  { id: "hero", label: "01. Home", href: "#hero" },
+  { id: "about", label: "02. About Me", href: "#about" },
   { id: "projects", label: "03. Projects", href: "#projects" },
   { id: "experience", label: "04. Experience", href: "#experience" },
   { id: "skills", label: "05. Skills", href: "#skills" },
