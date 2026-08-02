@@ -3,6 +3,7 @@
 import { ArrowRight, FileText, Mail } from "lucide-react";
 import { PERSONAL_INFO, SOCIALS } from "@/data/portfolio";
 import { GitHubCalendar } from "react-github-calendar";
+import VisitorCounter from "./VisitorCounter";
 
 function GitHubIcon({ size = 18 }: { size?: number }) {
   return (
@@ -86,13 +87,16 @@ export default function Hero() {
       id="hero"
       className="border-b border-neutral-800 p-6 sm:p-8 md:p-10 lg:p-12"
     >
-      {/* Status Badge */}
-      <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1.5 text-xs text-emerald-400">
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-        </span>
-        <span>Available for internships & roles</span>
+      {/* Status + visitor count */}
+      <div className="mb-6 flex items-start justify-between gap-4">
+        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1.5 text-xs text-emerald-400">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          </span>
+          <span>Available for internships & roles</span>
+        </div>
+        <VisitorCounter />
       </div>
 
       <p className="mb-4 font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase">
