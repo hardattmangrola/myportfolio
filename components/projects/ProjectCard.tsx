@@ -1,6 +1,6 @@
 "use client";
 
-import { LucideIcon, ExternalLink, Globe } from "lucide-react";
+import { ExternalLink, Globe } from "lucide-react";
 
 const GithubIcon = ({ size = 24 }: { size?: number }) => (
   <svg
@@ -22,7 +22,7 @@ const GithubIcon = ({ size = 24 }: { size?: number }) => (
 type Props = {
   title: string;
   description: string;
-  Icon: LucideIcon;
+  date: string;
   tags?: string[];
   image?: string;
   github?: string;
@@ -32,37 +32,41 @@ type Props = {
 export default function ProjectCard({
   title,
   description,
-  Icon,
-  tags = ["Next.js", "TypeScript"],
+  date,
+  tags = [],
   image,
   github,
   live,
 }: Props) {
   return (
     <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/20 transition-all duration-300 hover:-translate-y-1 hover:border-neutral-600 hover:bg-neutral-900/50">
-      {/* Top Image Placeholder */}
-      <div className="relative h-48 w-full bg-neutral-800">
+      <div className="relative h-44 w-full bg-neutral-800 sm:h-48">
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={image}
             alt={title}
-            className="h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100"
+            className="h-full w-full object-cover opacity-85 transition-opacity group-hover:opacity-100"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-900 text-neutral-600">
-            <Icon size={48} className="opacity-30" />
+            <ExternalLink size={40} className="opacity-30" />
           </div>
         )}
       </div>
 
       <div className="flex flex-grow flex-col p-5">
-        <div className="mb-2 flex items-center justify-between">
-          <h3 className="text-xl font-bold text-white transition-colors">
-            {title}
-          </h3>
+        <div className="mb-2 flex items-start justify-between gap-3">
+          <div>
+            <h3 className="text-lg font-bold text-white transition-colors sm:text-xl">
+              {title}
+            </h3>
+            <p className="mt-0.5 font-mono text-[10px] tracking-wide text-neutral-500 uppercase">
+              {date}
+            </p>
+          </div>
           {live && (
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"></span>
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500"></span>
@@ -72,29 +76,30 @@ export default function ProjectCard({
           )}
         </div>
 
-        <p className="mb-6 flex-grow text-sm leading-relaxed text-neutral-400">
+        <p className="mb-5 flex-grow text-sm leading-relaxed text-neutral-400">
           {description}
         </p>
 
-        <div className="mt-auto flex items-end justify-between border-t border-neutral-800/60 pt-4">
-          <div className="flex flex-1 flex-wrap gap-2">
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-neutral-800/60 pt-4">
+          <div className="flex flex-1 flex-wrap gap-1.5">
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-md border border-neutral-800 bg-neutral-900/80 px-2 py-1 font-mono text-xs text-neutral-400"
+                className="rounded-full border border-blue-900/50 bg-blue-950/30 px-2 py-0.5 font-mono text-[10px] text-blue-300/80"
               >
                 {tag}
               </span>
             ))}
           </div>
 
-          <div className="ml-4 flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             {live && (
               <a
                 href={live}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-neutral-500 transition hover:text-white"
+                aria-label={`${title} live demo`}
               >
                 <Globe size={18} />
               </a>
@@ -105,6 +110,7 @@ export default function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-neutral-500 transition hover:text-white"
+                aria-label={`${title} GitHub repository`}
               >
                 <GithubIcon size={18} />
               </a>

@@ -15,7 +15,7 @@ export default function Projects() {
         </p>
 
         <a
-          href="https://github.com"
+          href="https://github.com/hardattmangrola"
           target="_blank"
           rel="noopener noreferrer"
           className="font-mono text-xs text-blue-400 transition hover:underline"
@@ -30,7 +30,7 @@ export default function Projects() {
             key={project.title}
             title={project.title}
             description={project.description}
-            Icon={project.icon}
+            date={project.date}
             tags={project.tags}
             image={project.image}
             github={project.github}

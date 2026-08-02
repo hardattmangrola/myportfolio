@@ -1,13 +1,4 @@
-import {
-  Code2,
-  Database,
-  ChartColumn,
-  Terminal,
-  BarChart3,
-  TerminalSquare,
-  Globe,
-  Cpu,
-} from "lucide-react";
+import { Code2, Database, ChartColumn, Terminal } from "lucide-react";
 
 export const PERSONAL_INFO = {
   name: "Hardatt Mangrola",
@@ -49,22 +40,23 @@ export const NAV_LINKS = [
 export type Experience = {
   role: string;
   company: string;
+  logo: string;
   period?: string;
   location?: string;
-  highlights: string[];
+  highlight: string;
   technologies?: string[];
+  softSkills?: string[];
 };
 
 export const EXPERIENCES: Experience[] = [
   {
     role: "Backend and Database Engineering Intern",
     company: "Blink Analytics",
+    logo: "/blink_analytics.jpg",
     period: "May 2026 – Present",
     location: "Ahmedabad, Gujarat",
-    highlights: [
-      "Built the internal Serin Analytics platform with fuzzy search, database management, and observability dashboards, reducing backend latency by 80% (500 ms to <100 ms).",
-      "Integrated Sentry, Google Cloud Logging, and Dockerized services, cutting debugging effort by 60% while improving deployment reliability and developer productivity.",
-    ],
+    highlight:
+      "Built Serin Analytics with fuzzy search and observability tooling, reducing backend latency by 80% (500 ms to <100 ms).",
     technologies: [
       "Google Cloud Platform (GCP)",
       "Kubernetes",
@@ -77,15 +69,29 @@ export const EXPERIENCES: Experience[] = [
   {
     role: "CP/DSA Lead",
     company: "Google Developer Group (GDG) On Campus, Nirma University",
-    highlights: [
-      "Coordinated technical events including cloud campaigns, hackathons, workshops, and expert sessions, mentoring 100+ students in DSA and interview preparation.",
+    logo: "/gdg.jpg",
+    period: "Sep 2025 – Present",
+    highlight:
+      "Led cloud campaigns, hackathons, and workshops while mentoring 100+ students in DSA and interview preparation.",
+    softSkills: [
+      "Leadership",
+      "Mentoring",
+      "Event Coordination",
+      "Technical Workshops",
     ],
   },
   {
     role: "Core Committee Member",
-    company: "Computer Society of India (CSI), Nirma University",
-    highlights: [
-      "Contributed to organizing HackNUthon 6.0, Gujarat's largest student hackathon with 1,200+ participants, while leading the Creatives Team and coordinating event execution.",
+    company: "Computer Society of India, Nirma University",
+    logo: "/csi.jpg",
+    period: "Dec 2023 – Present",
+    highlight:
+      "Helped organize HackNUthon 6.0 with 1,200+ participants and led the Creatives Team across major campus events.",
+    softSkills: [
+      "Event Management",
+      "Team Leadership",
+      "Creative Direction",
+      "Stakeholder Coordination",
     ],
   },
 ];
@@ -165,43 +171,103 @@ export const SERVICES = [
   },
 ];
 
-export const PROJECTS = [
+export type Project = {
+  title: string;
+  description: string;
+  date: string;
+  tags: string[];
+  image: string;
+  github: string;
+  live?: string;
+};
+
+export const PROJECTS: Project[] = [
   {
-    title: "DevConnect",
+    title: "TravelMind",
+    date: "Mar 2026",
     description:
-      "A platform for developers to connect, collaborate, share code snippets, and grow together.",
-    icon: Code2,
-    tags: ["Next.js", "TypeScript", "Tailwind"],
-    image: "/placeholder.png",
-    github: "https://github.com",
-    live: "https://example.com",
+      "AI-powered travel planning platform using RAG and hybrid recommendation systems for personalized itineraries from user preferences and real-time APIs.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Pinecone",
+      "LangChain",
+      "Prisma",
+    ],
+    image: "/travelmind.png",
+    github: "https://github.com/hardattmangrola/TravelMind",
+    live: "https://travelmind-deployment.vercel.app/",
   },
   {
-    title: "QueryCraft",
+    title: "CollabEditor",
+    date: "Mar 2026",
     description:
-      "SQL query builder and visual optimizer that helps developers write and debug queries fast.",
-    icon: Database,
-    tags: ["React", "Node.js", "PostgreSQL"],
-    image: "/placeholder.png",
-    github: "https://github.com",
+      "Production-grade real-time collaborative code editor with sub-200 ms GraphQL sync, Amazon Cognito auth, and scalable DynamoDB storage.",
+    tags: [
+      "AWS AppSync",
+      "Amazon Cognito",
+      "Amazon DynamoDB",
+      "Next.js",
+      "Monaco Editor",
+    ],
+    image: "/collabEditor.png",
+    github: "https://github.com/hardattmangrola/CollabEditor",
   },
   {
-    title: "InsightHub",
+    title: "SolarNexus",
+    date: "Mar 2026",
     description:
-      "Real-time analytics dashboard for visualizing complex data metrics and generating insights.",
-    icon: BarChart3,
-    tags: ["Next.js", "Chart.js", "Python"],
-    image: "/placeholder.png",
-    github: "https://github.com",
+      "AI-driven predictive maintenance platform that forecasts solar inverter failures 7–10 days ahead with generative AI for root cause analysis and preventive recommendations.",
+    tags: [
+      "React",
+      "FastAPI",
+      "Tailwind CSS",
+      "Gemini API",
+      "Groq API",
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "SHAP",
+      "LIME",
+    ],
+    image: "/solarnexus.png",
+    github: "https://github.com/hardattmangrola/SolarNexus",
   },
   {
-    title: "AlgoArena",
+    title: "CaptionAI",
+    date: "Dec 2025",
     description:
-      "Interactive DSA practice platform with competitive coding problems and code execution editor.",
-    icon: TerminalSquare,
-    tags: ["C++", "React", "Docker"],
-    image: "/placeholder.png",
-    github: "https://github.com",
-    live: "https://example.com",
+      "AI-powered platform that transforms images into engaging captions, stories, and social media content using multimodal generative AI.",
+    tags: ["React", "FastAPI", "Tailwind CSS", "Gemini API", "Groq API"],
+    image: "/captionAI.png",
+    github: "https://github.com/hardattmangrola/CaptionAI",
+    live: "https://caption-ai-frontend.onrender.com/",
+  },
+  {
+    title: "Talk2DB",
+    date: "Oct 2025",
+    description:
+      "AI-driven NL2SQL platform enabling natural language querying, advanced analytics, and interactive data visualization across relational databases.",
+    tags: [
+      "React",
+      "Framer Motion",
+      "Tailwind",
+      "Flask",
+      "MySQL",
+      "Gemini API",
+      "Recharts",
+    ],
+    image: "/talk2db.png",
+    github: "https://github.com/hardattmangrola/Talk2DB",
+  },
+  {
+    title: "PixVerNet",
+    date: "Oct 2025",
+    description:
+      "Deep learning model combining EfficientNetV2 and Pix2Pix GAN for AI-generated image detection, authenticity verification, and conditional image synthesis.",
+    tags: ["PyTorch", "Deep Learning", "Computer Vision", "OpenCV"],
+    image: "/pixvernet.jpg",
+    github: "https://github.com/hardattmangrola/PixVerNet",
   },
 ];
