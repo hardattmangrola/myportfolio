@@ -41,9 +41,11 @@ export default function MainGrid() {
         className="no-scrollbar xl:h-full xl:overflow-x-hidden xl:overflow-y-auto"
       >
         {renderContent()}
-        <div className="mt-12 block xl:hidden">
-          <RightSidebar isMobile={true} />
-        </div>
+        {hash === "hero" && (
+          <div className="mt-12 block xl:hidden">
+            <RightSidebar isMobile={true} />
+          </div>
+        )}
       </div>
     </div>
   );
