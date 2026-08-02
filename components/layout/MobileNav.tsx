@@ -14,7 +14,7 @@ export default function MobileNav() {
 
   return (
     <header className="sticky top-0 z-40 flex items-center justify-between border-b border-neutral-800 bg-[#0e0e0e]/90 px-5 py-4 backdrop-blur-md xl:hidden">
-      <a href="#hero" className="text-2xl font-bold text-white tracking-tight">
+      <a href="#hero" className="text-2xl font-bold tracking-tight text-white">
         {PERSONAL_INFO.initials}
       </a>
 
@@ -28,11 +28,9 @@ export default function MobileNav() {
 
       {/* Mobile Drawer Overlay */}
       {isOpen && (
-        <div
-          className="fixed inset-0 top-[65px] z-50 flex flex-col justify-between border-b border-neutral-800 bg-[#0e0e0e]/95 p-6 backdrop-blur-xl transition-all duration-300"
-        >
+        <div className="fixed inset-0 top-[65px] z-50 flex flex-col justify-between border-b border-neutral-800 bg-[#0e0e0e]/95 p-6 backdrop-blur-xl transition-all duration-300">
           <nav className="space-y-4">
-            <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest mb-4">
+            <p className="mb-4 font-mono text-xs tracking-widest text-neutral-500 uppercase">
               // NAVIGATION
             </p>
             {NAV_LINKS.map((link) => {
@@ -49,13 +47,16 @@ export default function MobileNav() {
                   }`}
                 >
                   <span>{link.label}</span>
-                  <ArrowUpRight size={16} className={isActive ? "text-blue-400" : "text-neutral-500"} />
+                  <ArrowUpRight
+                    size={16}
+                    className={isActive ? "text-blue-400" : "text-neutral-500"}
+                  />
                 </a>
               );
             })}
           </nav>
 
-          <div className="pt-6 border-t border-neutral-800">
+          <div className="border-t border-neutral-800 pt-6">
             <p className="text-xs text-neutral-500">
               © {PERSONAL_INFO.copyrightYear} {PERSONAL_INFO.name}
             </p>

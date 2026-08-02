@@ -1,14 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { SKILL_FILTERS, SKILLS_LIST, type SkillCategory } from "@/data/portfolio";
+import {
+  SKILL_FILTERS,
+  SKILLS_LIST,
+  type SkillCategory,
+} from "@/data/portfolio";
 
 function SkillIcon({ slug, name }: { slug?: string; name: string }) {
   const [failed, setFailed] = useState(false);
 
   if (!slug || failed) {
     return (
-      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded bg-neutral-800 text-[9px] font-bold uppercase text-neutral-400">
+      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded bg-neutral-800 text-[9px] font-bold text-neutral-400 uppercase">
         {name.charAt(0)}
       </span>
     );
@@ -28,7 +32,9 @@ function SkillIcon({ slug, name }: { slug?: string; name: string }) {
 }
 
 export default function Skills() {
-  const [activeFilter, setActiveFilter] = useState<"all" | SkillCategory>("all");
+  const [activeFilter, setActiveFilter] = useState<"all" | SkillCategory>(
+    "all"
+  );
 
   const filteredSkills =
     activeFilter === "all"
@@ -36,12 +42,17 @@ export default function Skills() {
       : SKILLS_LIST.filter((skill) => skill.category === activeFilter);
 
   return (
-    <section id="skills" className="border-b border-neutral-800 p-6 sm:p-8 md:p-10 lg:p-12">
+    <section
+      id="skills"
+      className="border-b border-neutral-800 p-6 sm:p-8 md:p-10 lg:p-12"
+    >
       <div className="mb-8 flex items-baseline justify-between gap-4">
         <h2 className="font-serif text-3xl font-light tracking-tight text-white sm:text-4xl">
           Skills & Technologies
         </h2>
-        <span className="shrink-0 font-mono text-sm text-neutral-500">(05)</span>
+        <span className="shrink-0 font-mono text-sm text-neutral-500">
+          (05)
+        </span>
       </div>
 
       <div className="mb-8 flex flex-wrap items-center gap-2">
@@ -76,7 +87,9 @@ export default function Skills() {
             className="flex items-center gap-2.5 rounded-full border border-dashed border-neutral-700/80 bg-neutral-900/30 px-4 py-2 transition hover:border-neutral-500 hover:bg-neutral-900/60"
           >
             <SkillIcon slug={skill.icon} name={skill.name} />
-            <span className="font-mono text-sm text-neutral-200">{skill.name}</span>
+            <span className="font-mono text-sm text-neutral-200">
+              {skill.name}
+            </span>
           </div>
         ))}
       </div>

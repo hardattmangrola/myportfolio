@@ -19,7 +19,8 @@ export const PERSONAL_INFO = {
   //   "Problem Solver.",
   //   "Tech Enthusiast.",
   // ],
-  heroTitle: "I build thoughtful web experiences with modern tools and clean architecture.",
+  heroTitle:
+    "I build thoughtful web experiences with modern tools and clean architecture.",
   heroDescription:
     "I'm a computer science student crafting fast, accessible products, robust backend services, and polished interactive interfaces.",
   email: "hello@hardatt.dev",
@@ -29,7 +30,10 @@ export const PERSONAL_INFO = {
 export const SOCIALS = [
   { platform: "Email", url: "mailto:hardattmangrola55@gmail.com" },
   { platform: "GitHub", url: "https://github.com/hardattmangrola" },
-  { platform: "LinkedIn", url: "https://www.linkedin.com/in/hardattsinhmangrola/" },
+  {
+    platform: "LinkedIn",
+    url: "https://www.linkedin.com/in/hardattsinhmangrola/",
+  },
   { platform: "X", url: "https://x.com/hardattdotdev" },
 ];
 
@@ -42,12 +46,47 @@ export const NAV_LINKS = [
   { id: "skills", label: "05. Skills", href: "#skills" },
 ];
 
-export const EXPERIENCES = [
+export type Experience = {
+  role: string;
+  company: string;
+  period?: string;
+  location?: string;
+  highlights: string[];
+  technologies?: string[];
+};
+
+export const EXPERIENCES: Experience[] = [
   {
-    role: "Backend Intern",
+    role: "Backend and Database Engineering Intern",
     company: "Blink Analytics",
-    period: "2026 - Present",
-    description: "Built REST APIs, optimized database queries, and implemented caching.",
+    period: "May 2026 – Present",
+    location: "Ahmedabad, Gujarat",
+    highlights: [
+      "Built the internal Serin Analytics platform with fuzzy search, database management, and observability dashboards, reducing backend latency by 80% (500 ms to <100 ms).",
+      "Integrated Sentry, Google Cloud Logging, and Dockerized services, cutting debugging effort by 60% while improving deployment reliability and developer productivity.",
+    ],
+    technologies: [
+      "Google Cloud Platform (GCP)",
+      "Kubernetes",
+      "Docker",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+    ],
+  },
+  {
+    role: "CP/DSA Lead",
+    company: "Google Developer Group (GDG) On Campus, Nirma University",
+    highlights: [
+      "Coordinated technical events including cloud campaigns, hackathons, workshops, and expert sessions, mentoring 100+ students in DSA and interview preparation.",
+    ],
+  },
+  {
+    role: "Core Committee Member",
+    company: "Computer Society of India (CSI), Nirma University",
+    highlights: [
+      "Contributed to organizing HackNUthon 6.0, Gujarat's largest student hackathon with 1,200+ participants, while leading the Creatives Team and coordinating event execution.",
+    ],
   },
 ];
 
@@ -60,7 +99,11 @@ export const SKILL_FILTERS: { id: "all" | SkillCategory; label: string }[] = [
   { id: "tools", label: "Tools" },
 ];
 
-export const SKILLS_LIST: { name: string; category: SkillCategory; icon?: string }[] = [
+export const SKILLS_LIST: {
+  name: string;
+  category: SkillCategory;
+  icon?: string;
+}[] = [
   { name: "C++", category: "backend", icon: "cplusplus" },
   { name: "C", category: "backend", icon: "c" },
   { name: "Python", category: "backend", icon: "python" },
@@ -78,8 +121,16 @@ export const SKILLS_LIST: { name: string; category: SkillCategory; icon?: string
   { name: "MySQL", category: "backend", icon: "mysql" },
   { name: "MongoDB", category: "backend", icon: "mongodb" },
   { name: "Pinecone (Vector Database)", category: "backend", icon: "pinecone" },
-  { name: "Amazon Web Services (AWS)", category: "tools", icon: "amazonwebservices" },
-  { name: "Google Cloud Platform (GCP)", category: "tools", icon: "googlecloud" },
+  {
+    name: "Amazon Web Services (AWS)",
+    category: "tools",
+    icon: "amazonwebservices",
+  },
+  {
+    name: "Google Cloud Platform (GCP)",
+    category: "tools",
+    icon: "googlecloud",
+  },
   { name: "Docker", category: "tools", icon: "docker" },
   { name: "Kubernetes", category: "tools", icon: "kubernetes" },
   { name: "Git", category: "tools", icon: "git" },
@@ -92,12 +143,14 @@ export const SERVICES = [
   {
     icon: Code2,
     title: "Web Development",
-    description: "Modern, responsive websites with Next.js, React, and Tailwind CSS.",
+    description:
+      "Modern, responsive websites with Next.js, React, and Tailwind CSS.",
   },
   {
     icon: Database,
     title: "Backend Engineering",
-    description: "Scalable APIs, authentication, and optimized database architectures.",
+    description:
+      "Scalable APIs, authentication, and optimized database architectures.",
   },
   {
     icon: ChartColumn,
@@ -107,7 +160,8 @@ export const SERVICES = [
   {
     icon: Terminal,
     title: "Problem Solving",
-    description: "Efficient algorithms, data structures, and clean software design.",
+    description:
+      "Efficient algorithms, data structures, and clean software design.",
   },
 ];
 
@@ -120,7 +174,7 @@ export const PROJECTS = [
     tags: ["Next.js", "TypeScript", "Tailwind"],
     image: "/placeholder.png",
     github: "https://github.com",
-    live: "https://example.com"
+    live: "https://example.com",
   },
   {
     title: "QueryCraft",
@@ -129,7 +183,7 @@ export const PROJECTS = [
     icon: Database,
     tags: ["React", "Node.js", "PostgreSQL"],
     image: "/placeholder.png",
-    github: "https://github.com"
+    github: "https://github.com",
   },
   {
     title: "InsightHub",
@@ -138,7 +192,7 @@ export const PROJECTS = [
     icon: BarChart3,
     tags: ["Next.js", "Chart.js", "Python"],
     image: "/placeholder.png",
-    github: "https://github.com"
+    github: "https://github.com",
   },
   {
     title: "AlgoArena",
@@ -148,6 +202,6 @@ export const PROJECTS = [
     tags: ["C++", "React", "Docker"],
     image: "/placeholder.png",
     github: "https://github.com",
-    live: "https://example.com"
+    live: "https://example.com",
   },
 ];

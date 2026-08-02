@@ -12,9 +12,13 @@ interface WelcomeAnimationProps {
   onComplete: () => void;
 }
 
-export default function WelcomeAnimation({ onComplete }: WelcomeAnimationProps) {
+export default function WelcomeAnimation({
+  onComplete,
+}: WelcomeAnimationProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [phase, setPhase] = useState<"greeting" | "fadeout" | "done">("greeting");
+  const [phase, setPhase] = useState<"greeting" | "fadeout" | "done">(
+    "greeting"
+  );
   const timeoutRef = useRef<number | NodeJS.Timeout | null>(null);
   const completedRef = useRef(false);
 
@@ -33,7 +37,10 @@ export default function WelcomeAnimation({ onComplete }: WelcomeAnimationProps) 
     if (phase !== "greeting") return;
 
     if (currentIndex >= GREETINGS.length - 1) {
-      timeoutRef.current = window.setTimeout(finishAnimation, GREETING_DURATION);
+      timeoutRef.current = window.setTimeout(
+        finishAnimation,
+        GREETING_DURATION
+      );
       return;
     }
 
@@ -60,8 +67,14 @@ export default function WelcomeAnimation({ onComplete }: WelcomeAnimationProps) 
   return (
     <motion.div
       initial={{ opacity: 1 }}
-      animate={{ opacity: phase === "fadeout" ? 0 : 1, scale: phase === "fadeout" ? 1.05 : 1 }}
-      transition={{ duration: FADE_OUT_DURATION / 1000, ease: [0.16, 1, 0.3, 1] }}
+      animate={{
+        opacity: phase === "fadeout" ? 0 : 1,
+        scale: phase === "fadeout" ? 1.05 : 1,
+      }}
+      transition={{
+        duration: FADE_OUT_DURATION / 1000,
+        ease: [0.16, 1, 0.3, 1],
+      }}
       className="welcome-overlay"
       aria-hidden="true"
     >
@@ -83,7 +96,9 @@ export default function WelcomeAnimation({ onComplete }: WelcomeAnimationProps) 
             dir={currentGreeting.lang === "ar" ? "rtl" : "ltr"}
             className="welcome-greeting-wrapper"
           >
-            <span className="welcome-greeting-text">{currentGreeting.text}</span>
+            <span className="welcome-greeting-text">
+              {currentGreeting.text}
+            </span>
           </motion.div>
         </AnimatePresence>
       </div>

@@ -29,61 +29,83 @@ type Props = {
   live?: string;
 };
 
-export default function ProjectCard({ title, description, Icon, tags = ["Next.js", "TypeScript"], image, github, live }: Props) {
+export default function ProjectCard({
+  title,
+  description,
+  Icon,
+  tags = ["Next.js", "TypeScript"],
+  image,
+  github,
+  live,
+}: Props) {
   return (
-    <div className="group relative flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900/20 transition-all duration-300 hover:-translate-y-1 hover:border-neutral-600 hover:bg-neutral-900/50 overflow-hidden">
+    <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/20 transition-all duration-300 hover:-translate-y-1 hover:border-neutral-600 hover:bg-neutral-900/50">
       {/* Top Image Placeholder */}
-      <div className="h-48 w-full bg-neutral-800 relative">
+      <div className="relative h-48 w-full bg-neutral-800">
         {image ? (
-           // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt={title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={image}
+            alt={title}
+            className="h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100"
+          />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-neutral-600 bg-gradient-to-br from-neutral-800 to-neutral-900">
-             <Icon size={48} className="opacity-30" />
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-900 text-neutral-600">
+            <Icon size={48} className="opacity-30" />
           </div>
         )}
       </div>
 
-      <div className="p-5 flex flex-col flex-grow">
-        <div className="flex items-center justify-between mb-2">
+      <div className="flex flex-grow flex-col p-5">
+        <div className="mb-2 flex items-center justify-between">
           <h3 className="text-xl font-bold text-white transition-colors">
             {title}
           </h3>
           {live && (
             <div className="flex items-center gap-2">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500"></span>
               </span>
-              <span className="text-xs font-mono text-green-500">Live</span>
+              <span className="font-mono text-xs text-green-500">Live</span>
             </div>
           )}
         </div>
 
-        <p className="text-sm leading-relaxed text-neutral-400 mb-6 flex-grow">
+        <p className="mb-6 flex-grow text-sm leading-relaxed text-neutral-400">
           {description}
         </p>
 
-        <div className="flex items-end justify-between pt-4 border-t border-neutral-800/60 mt-auto">
-          <div className="flex flex-wrap gap-2 flex-1">
+        <div className="mt-auto flex items-end justify-between border-t border-neutral-800/60 pt-4">
+          <div className="flex flex-1 flex-wrap gap-2">
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-md border border-neutral-800 bg-neutral-900/80 px-2 py-1 text-xs text-neutral-400 font-mono"
+                className="rounded-md border border-neutral-800 bg-neutral-900/80 px-2 py-1 font-mono text-xs text-neutral-400"
               >
                 {tag}
               </span>
             ))}
           </div>
 
-          <div className="flex items-center gap-3 ml-4">
+          <div className="ml-4 flex items-center gap-3">
             {live && (
-              <a href={live} target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:text-white transition">
+              <a
+                href={live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-neutral-500 transition hover:text-white"
+              >
                 <Globe size={18} />
               </a>
             )}
             {github && (
-              <a href={github} target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:text-white transition">
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-neutral-500 transition hover:text-white"
+              >
                 <GithubIcon size={18} />
               </a>
             )}
@@ -93,4 +115,3 @@ export default function ProjectCard({ title, description, Icon, tags = ["Next.js
     </div>
   );
 }
-

@@ -5,9 +5,12 @@ import ProjectCard from "./ProjectCard";
 
 export default function Projects() {
   return (
-    <section id="projects" className="border-b border-neutral-800 p-6 sm:p-8 md:p-10 lg:p-12">
+    <section
+      id="projects"
+      className="border-b border-neutral-800 p-6 sm:p-8 md:p-10 lg:p-12"
+    >
       <div className="mb-8 flex items-center justify-between">
-        <p className="text-xs font-mono tracking-[0.3em] text-neutral-500 uppercase">
+        <p className="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase">
           // FEATURED PROJECTS
         </p>
 
@@ -15,7 +18,7 @@ export default function Projects() {
           href="https://github.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs font-mono text-blue-400 transition hover:underline"
+          className="font-mono text-xs text-blue-400 transition hover:underline"
         >
           View All on GitHub →
         </a>

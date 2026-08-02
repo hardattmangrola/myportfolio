@@ -6,7 +6,17 @@ import { GitHubCalendar } from "react-github-calendar";
 
 function GitHubIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M9 19c-4.3 1.3-4.3-2.5-6-3" />
       <path d="M15 22v-3.9a3.2 3.2 0 0 0-.9-2.5c3-.3 6.2-1.4 6.2-6.4a4.9 4.9 0 0 0-1.3-3.4 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.3 0C6.1 2.2 5 2.5 5 2.5a4.5 4.5 0 0 0-.1 3.3 4.9 4.9 0 0 0-1.3 3.4c0 5 3.2 6.1 6.2 6.4a3.2 3.2 0 0 0-.9 2.5V22" />
     </svg>
@@ -15,7 +25,17 @@ function GitHubIcon({ size = 18 }: { size?: number }) {
 
 function LinkedInIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M6.94 8.5a1.56 1.56 0 1 0 0-3.12 1.56 1.56 0 0 0 0 3.12Z" />
       <path d="M5.5 9.8h2.88V18H5.5z" />
       <path d="M10.7 9.8h2.76v1.14h.04c.38-.72 1.32-1.48 2.72-1.48 2.91 0 3.45 1.92 3.45 4.4V18H17.3v-7.2c0-1.72-.03-3.93-2.39-3.93-2.4 0-2.77 1.87-2.77 3.8V18H10.7z" />
@@ -25,7 +45,17 @@ function LinkedInIcon({ size = 18 }: { size?: number }) {
 
 function XIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M18 5h2l-6.4 7.3L21 19h-4.8l-3.7-4.8L7.8 19H5.8l6.9-7.8L3 5h4.9l3.4 4.5L18 5Z" />
     </svg>
   );
@@ -33,7 +63,10 @@ function XIcon({ size = 18 }: { size?: number }) {
 
 export default function Hero() {
   return (
-    <section id="hero" className="border-b border-neutral-800 p-6 sm:p-8 md:p-10 lg:p-12">
+    <section
+      id="hero"
+      className="border-b border-neutral-800 p-6 sm:p-8 md:p-10 lg:p-12"
+    >
       {/* Status Badge */}
       <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1.5 text-xs text-emerald-400">
         <span className="relative flex h-2 w-2">
@@ -43,12 +76,12 @@ export default function Hero() {
         <span>Available for internships & roles</span>
       </div>
 
-      <p className="mb-4 text-xs font-mono tracking-[0.3em] text-neutral-500 uppercase">
+      <p className="mb-4 font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase">
         // INTRO
       </p>
 
       {/* Main Hero Headline */}
-      <h1 className="max-w-4xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-5xl text-white">
+      <h1 className="max-w-4xl text-3xl leading-tight font-semibold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-5xl">
         {PERSONAL_INFO.heroTitle}
       </h1>
 
@@ -61,15 +94,21 @@ export default function Hero() {
       <div className="mt-8 grid grid-cols-2 gap-4 border-y border-neutral-800/80 py-6 sm:grid-cols-3 sm:gap-6">
         <div>
           <div className="text-2xl font-bold text-white sm:text-3xl">2+</div>
-          <div className="text-xs font-mono text-neutral-500 uppercase mt-1">Years Coding</div>
+          <div className="mt-1 font-mono text-xs text-neutral-500 uppercase">
+            Years Coding
+          </div>
         </div>
         <div>
           <div className="text-2xl font-bold text-white sm:text-3xl">15+</div>
-          <div className="text-xs font-mono text-neutral-500 uppercase mt-1">Projects Built</div>
+          <div className="mt-1 font-mono text-xs text-neutral-500 uppercase">
+            Projects Built
+          </div>
         </div>
         <div className="col-span-2 sm:col-span-1">
           <div className="text-2xl font-bold text-white sm:text-3xl">CS</div>
-          <div className="text-xs font-mono text-neutral-500 uppercase mt-1">Undergrad Student</div>
+          <div className="mt-1 font-mono text-xs text-neutral-500 uppercase">
+            Undergrad Student
+          </div>
         </div>
       </div>
 
@@ -112,7 +151,11 @@ export default function Hero() {
                 key={social.platform}
                 href={social.url}
                 target={social.platform !== "Email" ? "_blank" : undefined}
-                rel={social.platform !== "Email" ? "noopener noreferrer" : undefined}
+                rel={
+                  social.platform !== "Email"
+                    ? "noopener noreferrer"
+                    : undefined
+                }
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-800 text-neutral-400 transition hover:border-neutral-600 hover:text-white"
                 aria-label={social.platform}
               >
@@ -124,14 +167,17 @@ export default function Hero() {
       </div>
 
       {/* Github Contribution Graph */}
-      <div className="mt-12 pt-8 border-t border-neutral-800/80">
-        <p className="mb-6 text-xs font-mono tracking-[0.3em] text-neutral-500 uppercase">
+      <div className="mt-12 border-t border-neutral-800/80 pt-8">
+        <p className="mb-6 font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase">
           // CONTRIBUTIONS
         </p>
-        <div className="rounded-2xl border border-neutral-800 bg-neutral-900/20 p-4 sm:p-6 flex justify-center overflow-x-auto no-scrollbar" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+        <div
+          className="no-scrollbar flex justify-center overflow-x-auto rounded-2xl border border-neutral-800 bg-neutral-900/20 p-4 sm:p-6"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
           <div className="min-w-fit">
-            <GitHubCalendar 
-              username="hardattmangrola" 
+            <GitHubCalendar
+              username="hardattmangrola"
               colorScheme="dark"
               fontSize={12}
               blockSize={11}

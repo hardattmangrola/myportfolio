@@ -30,7 +30,7 @@ export default function WelcomeWrapper({
   useEffect(() => {
     // Skip animation if user prefers reduced motion
     const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
+      "(prefers-reduced-motion: reduce)"
     ).matches;
 
     // Skip animation if already seen this session
@@ -53,10 +53,7 @@ export default function WelcomeWrapper({
   // Avoid hydration mismatch — render dark background placeholder on first frame
   if (showIntro === null) {
     return (
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 bg-[#09090b] z-[9999]"
-      />
+      <div aria-hidden="true" className="fixed inset-0 z-[9999] bg-[#09090b]" />
     );
   }
 

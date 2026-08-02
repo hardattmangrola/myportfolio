@@ -4,8 +4,11 @@ import { SERVICES } from "@/data/portfolio";
 
 export default function Services() {
   return (
-    <section id="services" className="border-b border-neutral-800 p-6 sm:p-8 md:p-10 lg:p-12">
-      <p className="mb-6 text-xs font-mono tracking-[0.3em] text-neutral-500 uppercase">
+    <section
+      id="services"
+      className="border-b border-neutral-800 p-6 sm:p-8 md:p-10 lg:p-12"
+    >
+      <p className="mb-6 font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase">
         // WHAT I DO
       </p>
 
@@ -22,7 +25,9 @@ export default function Services() {
                 <Icon size={24} />
               </div>
 
-              <h3 className="mt-5 text-lg font-medium text-white">{item.title}</h3>
+              <h3 className="mt-5 text-lg font-medium text-white">
+                {item.title}
+              </h3>
 
               <p className="mt-2 text-sm leading-relaxed text-neutral-400">
                 {item.description}

@@ -13,6 +13,14 @@ body {
   overflow-x: hidden;
 }
 
+@media (min-width: 1280px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -32,5 +40,6 @@ body {
 }
 
 .font-serif {
-  font-family: "Instrument Serif", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  font-family:
+    "Instrument Serif", ui-serif, Georgia, Cambria, "Times New Roman", serif;
 }
