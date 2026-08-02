@@ -1,79 +1,48 @@
 "use client";
 
-import { SOCIALS } from "@/data/portfolio";
-import { Mail } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { GitPullRequest, Music2, PenLine } from "lucide-react";
+import { BLOG, SPOTIFY, MERGED_PRS, CODING_PROFILES } from "@/data/portfolio";
 
-function GitHubIcon({ size = 22 }: { size?: number }) {
+function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M9 19c-4.3 1.3-4.3-2.5-6-3" />
-      <path d="M15 22v-3.9a3.2 3.2 0 0 0-.9-2.5c3-.3 6.2-1.4 6.2-6.4a4.9 4.9 0 0 0-1.3-3.4 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.3 0C6.1 2.2 5 2.5 5 2.5a4.5 4.5 0 0 0-.1 3.3 4.9 4.9 0 0 0-1.3 3.4c0 5 3.2 6.1 6.2 6.4a3.2 3.2 0 0 0-.9 2.5V22" />
-    </svg>
+    <p className="mb-3 font-mono text-[10px] tracking-[0.2em] text-neutral-500 uppercase">
+      {children}
+    </p>
   );
 }
 
-function LinkedInIcon({ size = 22 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M6.94 8.5a1.56 1.56 0 1 0 0-3.12 1.56 1.56 0 0 0 0 3.12Z" />
-      <path d="M5.5 9.8h2.88V18H5.5z" />
-      <path d="M10.7 9.8h2.76v1.14h.04c.38-.72 1.32-1.48 2.72-1.48 2.91 0 3.45 1.92 3.45 4.4V18H17.3v-7.2c0-1.72-.03-3.93-2.39-3.93-2.4 0-2.77 1.87-2.77 3.8V18H10.7z" />
-    </svg>
-  );
-}
+function BrandIcon({
+  slug,
+  label,
+  size = 18,
+}: {
+  slug: string;
+  label: string;
+  size?: number;
+}) {
+  const [failed, setFailed] = useState(false);
 
-function XIcon({ size = 22 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M18 5h2l-6.4 7.3L21 19h-4.8l-3.7-4.8L7.8 19H5.8l6.9-7.8L3 5h4.9l3.4 4.5L18 5Z" />
-    </svg>
-  );
-}
-
-const getSocialIcon = (platform: string) => {
-  switch (platform.toLowerCase()) {
-    case "github":
-      return GitHubIcon;
-    case "linkedin":
-      return LinkedInIcon;
-    case "twitter":
-    case "x":
-      return XIcon;
-    case "email":
-    default:
-      return Mail;
+  if (failed) {
+    return (
+      <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded bg-neutral-800 text-[8px] font-bold text-neutral-400">
+        {label.charAt(0)}
+      </span>
+    );
   }
-};
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`https://cdn.simpleicons.org/${slug}/ffffff`}
+      alt=""
+      width={size}
+      height={size}
+      className="h-[18px] w-[18px] shrink-0 object-contain opacity-80"
+      onError={() => setFailed(true)}
+    />
+  );
+}
 
 export default function RightSidebar({
   isMobile = false,
@@ -85,36 +54,106 @@ export default function RightSidebar({
       className={`${
         isMobile
           ? "block border-t border-neutral-800 p-6 sm:p-8 xl:hidden"
-          : "hidden h-full shrink-0 overflow-hidden border-l border-neutral-800 p-6 sm:p-8 xl:flex xl:flex-col xl:justify-center 2xl:p-10"
+          : "xl:no-scrollbar hidden h-full shrink-0 overflow-y-auto border-l border-neutral-800 p-5 sm:p-6 xl:block 2xl:p-8"
       }`}
     >
-      {/* Contact Section */}
-      <section id="contact">
-        <p className="mb-4 font-mono text-xs tracking-[0.2em] text-neutral-500 uppercase">
-          // CONTACT
-        </p>
-        <p className="mb-4 text-sm leading-relaxed text-neutral-400">
-          Open to tech internships, software engineering roles, and open source
-          collaboration.
-        </p>
-        <div className="flex flex-wrap items-center gap-3">
-          {SOCIALS.map((social) => {
-            const Icon = getSocialIcon(social.platform);
-            return (
+      <div className="space-y-8">
+        {/* Blogs */}
+        <section>
+          <SectionLabel>// Read my blogs</SectionLabel>
+          <a
+            href={BLOG.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mb-3 inline-flex items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/40 px-3 py-2 text-sm text-neutral-300 transition hover:border-neutral-600 hover:text-white"
+          >
+            <BrandIcon slug="medium" label="Medium" />
+            <span>{BLOG.platform}</span>
+          </a>
+          <p className="mb-1.5 font-mono text-[10px] tracking-wide text-neutral-600 uppercase">
+            Latest article
+          </p>
+          <a
+            href={BLOG.latest.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-start gap-2 text-sm leading-snug text-neutral-400 transition hover:text-white"
+          >
+            <PenLine
+              size={14}
+              className="mt-0.5 shrink-0 text-neutral-600 transition group-hover:text-blue-400"
+            />
+            <span className="line-clamp-3">{BLOG.latest.title}</span>
+          </a>
+        </section>
+
+        {/* Spotify */}
+        <section>
+          <SectionLabel>// Let&apos;s swap our playlist</SectionLabel>
+          <a
+            href={SPOTIFY.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/40 px-3 py-2 text-sm text-neutral-300 transition hover:border-neutral-600 hover:text-white"
+          >
+            <BrandIcon slug="spotify" label="Spotify" />
+            <span>Spotify</span>
+            <Music2 size={14} className="ml-auto text-neutral-600" />
+          </a>
+        </section>
+
+        {/* Open Source */}
+        <section>
+          <SectionLabel>// Open Source</SectionLabel>
+          <p className="mb-3 text-[11px] text-neutral-500">Latest PR merged</p>
+          <ul className="space-y-2">
+            {MERGED_PRS.map((pr) => (
+              <li key={pr.url}>
+                <a
+                  href={pr.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-2.5 rounded-lg border border-neutral-800/80 bg-neutral-900/30 px-3 py-2 transition hover:border-neutral-600 hover:bg-neutral-900/60"
+                  title={`${pr.name} ${pr.pr}`}
+                >
+                  <GitPullRequest
+                    size={15}
+                    className="shrink-0 text-green-500/80 transition group-hover:text-green-400"
+                  />
+                  <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-neutral-300">
+                    {pr.name}
+                  </span>
+                  <span className="shrink-0 font-mono text-[10px] text-neutral-500">
+                    {pr.pr}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Coding Profiles */}
+        <section id="contact">
+          <SectionLabel>// Coding profiles</SectionLabel>
+          <div className="grid grid-cols-2 gap-2">
+            {CODING_PROFILES.map((profile) => (
               <a
-                key={social.platform}
-                href={social.url}
+                key={profile.name}
+                href={profile.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-12 w-12 items-center justify-center rounded-xl border border-neutral-700 bg-neutral-900 text-neutral-400 transition hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
-                title={social.platform}
+                className="flex items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/30 px-2.5 py-2 transition hover:border-neutral-600 hover:bg-neutral-900/60"
+                title={profile.name}
               >
-                <Icon size={22} />
+                <BrandIcon slug={profile.icon} label={profile.shortName} />
+                <span className="font-mono text-[11px] text-neutral-300">
+                  {profile.shortName}
+                </span>
               </a>
-            );
-          })}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      </div>
     </aside>
   );
 }

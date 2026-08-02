@@ -271,3 +271,61 @@ export const PROJECTS: Project[] = [
     github: "https://github.com/hardattmangrola/PixVerNet",
   },
 ];
+
+export const BLOG = {
+  platform: "Medium",
+  profileUrl: "https://medium.com/@hardattmangrola55",
+  latest: {
+    title: "The Story Behind HTTP's New QUERY Method",
+    url: "https://medium.com/@hardattmangrola55/the-story-behind-https-new-query-method-899a5eae93fc",
+  },
+};
+
+export const SPOTIFY = {
+  url: "https://open.spotify.com/user/ybiirdroozg57b1gzd6a3p10g",
+};
+
+export const MERGED_PRS = [
+  {
+    name: "export bundle settings",
+    pr: "#680",
+    url: "https://github.com/crowdin/crowdin-api-client-js/pull/680",
+  },
+  {
+    name: "hash identifier",
+    pr: "#109",
+    url: "https://github.com/NovaCode37/Prism-platform/pull/109",
+  },
+  {
+    name: "issue template",
+    pr: "#439",
+    url: "https://github.com/octopusreview/octopus/pull/439",
+  },
+];
+
+export const CODING_PROFILES = [
+  {
+    name: "LeetCode",
+    shortName: "LC",
+    url: "https://leetcode.com/u/hardatt088/",
+    icon: "leetcode",
+  },
+  {
+    name: "Codeforces",
+    shortName: "CF",
+    url: "https://codeforces.com/profile/hardatt",
+    icon: "codeforces",
+  },
+  {
+    name: "GeeksforGeeks",
+    shortName: "GFG",
+    url: "https://www.geeksforgeeks.org/profile/hardat7hb1",
+    icon: "geeksforgeeks",
+  },
+  {
+    name: "CodeChef",
+    shortName: "CC",
+    url: "https://www.codechef.com/users/hardatt",
+    icon: "codechef",
+  },
+];
