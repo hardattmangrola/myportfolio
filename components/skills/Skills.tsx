@@ -7,10 +7,19 @@ import {
   type SkillCategory,
 } from "@/data/portfolio";
 
-function SkillIcon({ slug, name }: { slug?: string; name: string }) {
+function SkillIcon({
+  slug,
+  iconUrl,
+  name,
+}: {
+  slug?: string;
+  iconUrl?: string;
+  name: string;
+}) {
   const [failed, setFailed] = useState(false);
+  const src = iconUrl ?? (slug ? `https://cdn.simpleicons.org/${slug}` : null);
 
-  if (!slug || failed) {
+  if (!src || failed) {
     return (
       <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded bg-neutral-800 text-[9px] font-bold text-neutral-400 uppercase">
         {name.charAt(0)}
@@ -21,7 +30,7 @@ function SkillIcon({ slug, name }: { slug?: string; name: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`https://cdn.simpleicons.org/${slug}`}
+      src={src}
       alt=""
       width={16}
       height={16}
@@ -86,7 +95,11 @@ export default function Skills() {
             key={skill.name}
             className="flex items-center gap-2.5 rounded-full border border-dashed border-neutral-700/80 bg-neutral-900/30 px-4 py-2 transition hover:border-neutral-500 hover:bg-neutral-900/60"
           >
-            <SkillIcon slug={skill.icon} name={skill.name} />
+            <SkillIcon
+              slug={skill.icon}
+              iconUrl={skill.iconUrl}
+              name={skill.name}
+            />
             <span className="font-mono text-sm text-neutral-200">
               {skill.name}
             </span>

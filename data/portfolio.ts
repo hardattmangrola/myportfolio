@@ -58,7 +58,7 @@ export const EXPERIENCES: Experience[] = [
     role: "Backend and Database Engineering Intern",
     company: "Blink Analytics",
     logo: "/blink_analytics.jpg",
-    period: "May 2026 – Present",
+    period: "May 2026 – July 2026",
     location: "Ahmedabad, Gujarat",
     highlight:
       "Built Serin Analytics with fuzzy search and observability tooling, reducing backend latency by 80% (500 ms to <100 ms).",
@@ -75,7 +75,7 @@ export const EXPERIENCES: Experience[] = [
     role: "CP/DSA Lead",
     company: "Google Developer Group (GDG) On Campus, Nirma University",
     logo: "/gdg.jpg",
-    period: "Sep 2025 – Present",
+    period: "Sep 2025 – Dec 2026",
     highlight:
       "Led cloud campaigns, hackathons, and workshops while mentoring 100+ students in DSA and interview preparation.",
     softSkills: [
@@ -89,7 +89,7 @@ export const EXPERIENCES: Experience[] = [
     role: "Core Committee Member",
     company: "Computer Society of India, Nirma University",
     logo: "/csi.jpg",
-    period: "Dec 2023 – Present",
+    period: "Dec 2023 – Sep 2025",
     highlight:
       "Helped organize HackNUthon 6.0 with 1,200+ participants and led the Creatives Team across major campus events.",
     softSkills: [
@@ -114,41 +114,46 @@ export const SKILLS_LIST: {
   name: string;
   category: SkillCategory;
   icon?: string;
+  iconUrl?: string;
 }[] = [
-  { name: "C++", category: "backend", icon: "cplusplus" },
-  { name: "C", category: "backend", icon: "c" },
-  { name: "Python", category: "backend", icon: "python" },
-  { name: "Java", category: "backend", icon: "openjdk" },
-  { name: "JavaScript", category: "frontend", icon: "javascript" },
-  { name: "TypeScript", category: "frontend", icon: "typescript" },
-  { name: "Node.js", category: "backend", icon: "nodedotjs" },
-  { name: "Express.js", category: "backend", icon: "express" },
-  { name: "FastAPI", category: "backend", icon: "fastapi" },
-  { name: "React", category: "frontend", icon: "react" },
-  { name: "Next.js", category: "frontend", icon: "nextdotjs" },
-  { name: "LangChain", category: "backend", icon: "langchain" },
-  { name: "PyTorch", category: "backend", icon: "pytorch" },
-  { name: "PostgreSQL", category: "backend", icon: "postgresql" },
-  { name: "MySQL", category: "backend", icon: "mysql" },
-  { name: "MongoDB", category: "backend", icon: "mongodb" },
-  { name: "Pinecone (Vector Database)", category: "backend", icon: "pinecone" },
-  {
-    name: "Amazon Web Services (AWS)",
-    category: "tools",
-    icon: "amazonwebservices",
-  },
-  {
-    name: "Google Cloud Platform (GCP)",
-    category: "tools",
-    icon: "googlecloud",
-  },
-  { name: "Docker", category: "tools", icon: "docker" },
-  { name: "Kubernetes", category: "tools", icon: "kubernetes" },
-  { name: "Git", category: "tools", icon: "git" },
-  { name: "GitHub", category: "tools", icon: "github" },
-  { name: "Postman", category: "tools", icon: "postman" },
-  { name: "Figma", category: "tools", icon: "figma" },
-];
+    { name: "C++", category: "backend", icon: "cplusplus" },
+    { name: "C", category: "backend", icon: "c" },
+    { name: "Python", category: "backend", icon: "python" },
+    { name: "Java", category: "backend", icon: "openjdk" },
+    { name: "JavaScript", category: "frontend", icon: "javascript" },
+    { name: "TypeScript", category: "frontend", icon: "typescript" },
+    { name: "Node.js", category: "backend", icon: "nodedotjs" },
+    { name: "Express.js", category: "backend", icon: "express" },
+    { name: "FastAPI", category: "backend", icon: "fastapi" },
+    { name: "React", category: "frontend", icon: "react" },
+    { name: "Next.js", category: "frontend", icon: "nextdotjs" },
+    { name: "LangChain", category: "backend", icon: "langchain" },
+    { name: "PyTorch", category: "backend", icon: "pytorch" },
+    { name: "PostgreSQL", category: "backend", icon: "postgresql" },
+    { name: "MySQL", category: "backend", icon: "mysql" },
+    { name: "MongoDB", category: "backend", icon: "mongodb" },
+    {
+      name: "Pinecone (Vector Database)",
+      category: "backend",
+      iconUrl: "/icons/pinecone.svg",
+    },
+    {
+      name: "Amazon Web Services (AWS)",
+      category: "tools",
+      iconUrl: "/icons/aws.svg",
+    },
+    {
+      name: "Google Cloud Platform (GCP)",
+      category: "tools",
+      icon: "googlecloud",
+    },
+    { name: "Docker", category: "tools", icon: "docker" },
+    { name: "Kubernetes", category: "tools", icon: "kubernetes" },
+    { name: "Git", category: "tools", icon: "git" },
+    { name: "GitHub", category: "tools", icon: "github" },
+    { name: "Postman", category: "tools", icon: "postman" },
+    { name: "Figma", category: "tools", icon: "figma" },
+  ];
 
 export const SERVICES = [
   {

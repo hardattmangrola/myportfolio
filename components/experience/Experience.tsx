@@ -108,14 +108,14 @@ export default function Experience() {
         {/* Track line */}
         <div
           aria-hidden="true"
-          className="absolute top-0 bottom-0 left-4 w-px bg-neutral-800 md:left-1/2 md:-translate-x-1/2"
+          className="absolute top-0 bottom-0 left-4 w-px -translate-x-1/2 bg-neutral-800 md:left-1/2"
         />
 
         {/* Progress line */}
         <div
           ref={progressRef}
           aria-hidden="true"
-          className="absolute top-0 left-4 h-full w-[3px] origin-top scale-y-0 rounded-full bg-[#1e3a8a] md:left-1/2 md:-translate-x-1/2"
+          className="absolute top-0 left-4 h-full w-[3px] origin-top -translate-x-1/2 scale-y-0 rounded-full bg-[#1e3a8a] md:left-1/2"
         />
 
         <div className="space-y-12 sm:space-y-14">
@@ -217,7 +217,7 @@ export default function Experience() {
                 {/* Timeline dot */}
                 <div
                   aria-hidden="true"
-                  className="absolute top-5 left-4 z-10 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-[#1e3a8a] bg-[#0e0e0e] md:left-1/2"
+                  className="absolute top-5 -left-4 z-10 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-[#1e3a8a] bg-[#0e0e0e] md:left-1/2"
                 />
               </div>
             );
