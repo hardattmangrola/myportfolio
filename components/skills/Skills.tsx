@@ -55,14 +55,9 @@ export default function Skills() {
       id="skills"
       className="border-b border-neutral-800 p-6 sm:p-8 md:p-10 lg:p-12"
     >
-      <div className="mb-8 flex items-baseline justify-between gap-4">
-        <h2 className="font-serif text-3xl font-light tracking-tight text-white sm:text-4xl">
-          Skills & Technologies
-        </h2>
-        <span className="shrink-0 font-mono text-sm text-neutral-500">
-          (05)
-        </span>
-      </div>
+      <h2 className="mb-8 font-serif text-3xl font-light tracking-tight text-white sm:text-4xl">
+        Skills & Technologies
+      </h2>
 
       <div className="mb-8 flex flex-wrap items-center gap-2">
         {SKILL_FILTERS.map((filter) => {
@@ -83,10 +78,6 @@ export default function Skills() {
             </button>
           );
         })}
-
-        <span className="ml-auto hidden font-mono text-[11px] text-neutral-600 sm:inline">
-          ( click to filter )
-        </span>
       </div>
 
       <div className="flex flex-wrap gap-3">

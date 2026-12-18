@@ -43,3 +43,28 @@ body {
   font-family:
     "Instrument Serif", ui-serif, Georgia, Cambria, "Times New Roman", serif;
 }
+
+.github-calendar .react-activity-calendar {
+  width: 100% !important;
+  gap: 12px !important;
+}
+
+.github-calendar .react-activity-calendar__scroll-container {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.github-calendar .react-activity-calendar__scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.github-calendar .react-activity-calendar__count {
+  color: #a3a3a3;
+}
+
+@media (min-width: 640px) {
+  .github-calendar .react-activity-calendar__calendar {
+    width: 100%;
+    height: auto;
+  }
+}

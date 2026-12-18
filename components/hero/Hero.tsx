@@ -169,19 +169,20 @@ export default function Hero() {
         <p className="mb-6 font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase">
           // Github Contributions
         </p>
-        <div
-          className="no-scrollbar flex justify-center overflow-x-auto rounded-2xl border border-neutral-800 bg-neutral-900/20 p-4 sm:p-6"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-        >
-          <div className="min-w-fit">
-            <GitHubCalendar
-              username="hardattmangrola"
-              colorScheme="dark"
-              fontSize={12}
-              blockSize={11}
-              blockMargin={4}
-            />
-          </div>
+        <div className="github-calendar w-full">
+          <GitHubCalendar
+            username="hardattmangrola"
+            colorScheme="dark"
+            fontSize={12}
+            blockSize={11}
+            blockMargin={3}
+            blockRadius={2}
+            showMonthLabels={false}
+            showColorLegend={false}
+            labels={{
+              totalCount: "{{count}} contributions in the last year.",
+            }}
+          />
         </div>
       </div>
     </section>
