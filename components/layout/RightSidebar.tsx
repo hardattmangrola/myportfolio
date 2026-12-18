@@ -1,8 +1,15 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { GitPullRequest, Music2, PenLine } from "lucide-react";
+import {
+  GitPullRequest,
+  Music2,
+  PenLine,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { BLOG, SPOTIFY, MERGED_PRS, CODING_PROFILES } from "@/data/portfolio";
+import { useSound } from "@/components/sound/SoundProvider";
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
@@ -49,6 +56,8 @@ export default function RightSidebar({
 }: {
   isMobile?: boolean;
 }) {
+  const { isMuted, toggleMute } = useSound();
+
   return (
     <aside
       className={`${
@@ -57,7 +66,26 @@ export default function RightSidebar({
           : "xl:no-scrollbar hidden h-full shrink-0 overflow-y-auto border-l border-neutral-800 p-5 sm:p-6 xl:block 2xl:p-8"
       }`}
     >
-      <div className="space-y-8">
+      <div className="space-y-6">
+        {!isMobile && (
+          <div className="flex items-center justify-start">
+            <button
+              type="button"
+              data-sound-toggle
+              onClick={toggleMute}
+              aria-label={isMuted ? "Unmute UI sounds" : "Mute UI sounds"}
+              title={isMuted ? "Unmute UI sounds" : "Mute UI sounds"}
+              className={`flex h-8 w-8 items-center justify-center rounded-full border transition ${
+                isMuted
+                  ? "border-neutral-800 bg-neutral-900/60 text-neutral-500 hover:border-neutral-600 hover:text-neutral-300"
+                  : "border-neutral-700 bg-neutral-800/80 text-neutral-200 hover:border-neutral-500 hover:text-white"
+              }`}
+            >
+              {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+            </button>
+          </div>
+        )}
+
         {/* Blogs */}
         <section>
           <SectionLabel>// Read my blogs</SectionLabel>

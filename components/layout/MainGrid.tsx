@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import Hero from "../hero/Hero";
 import About from "../about/About";
 import Projects from "../projects/Projects";
@@ -11,12 +10,6 @@ import { useHash } from "@/hooks/useHash";
 
 export default function MainGrid() {
   const hash = useHash();
-
-  useEffect(() => {
-    import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
-      ScrollTrigger.refresh();
-    });
-  }, [hash]);
 
   const renderContent = () => {
     switch (hash) {

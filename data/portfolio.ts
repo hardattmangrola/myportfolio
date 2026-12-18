@@ -42,26 +42,60 @@ export const NAV_LINKS = [
   { id: "skills", label: "05. Skills", href: "#skills" },
 ];
 
+export type ExperienceLink = {
+  label: string;
+  url: string;
+  primary?: boolean;
+};
+
 export type Experience = {
   role: string;
   company: string;
   logo: string;
+  accentColor: string;
   period?: string;
   location?: string;
-  highlight: string;
+  category: "work" | "club";
+  bullets: string[];
   technologies?: string[];
   softSkills?: string[];
+  links?: ExperienceLink[];
+  defaultExpanded?: boolean;
 };
 
 export const EXPERIENCES: Experience[] = [
   {
+    role: "Power Intern",
+    company: "Infosys",
+    logo: "/icons/infosys.svg",
+    accentColor: "#007CC3",
+    period: "Jan 2027 – Upcoming",
+    category: "work",
+    bullets: [
+      "Incoming Power Intern starting January 2027 — role details and project assignments upcoming.",
+    ],
+    links: [
+      {
+        label: "Visit site",
+        url: "https://www.infosys.com/",
+        primary: true,
+      },
+    ],
+  },
+  {
     role: "Backend and Database Engineering Intern",
     company: "Blink Analytics",
     logo: "/blink_analytics.jpg",
+    accentColor: "#3b82f6",
     period: "May 2026 – July 2026",
     location: "Ahmedabad, Gujarat",
-    highlight:
-      "Built Serin Analytics with fuzzy search and observability tooling, reducing backend latency by 80% (500 ms to <100 ms).",
+    category: "work",
+    defaultExpanded: true,
+    bullets: [
+      "Contributed to Serin (AI interview platform for hiring teams) and built Serin Analytics with fuzzy search and end-to-end observability tooling.",
+      "Engineered backend and database query optimizations that reduced API latency by 80% (from 500 ms to <100 ms).",
+      "Built and deployed production services across Google Cloud Platform (GCP), Kubernetes, Docker, Next.js, TypeScript, and PostgreSQL.",
+    ],
     technologies: [
       "Google Cloud Platform (GCP)",
       "Kubernetes",
@@ -70,33 +104,70 @@ export const EXPERIENCES: Experience[] = [
       "TypeScript",
       "PostgreSQL",
     ],
+    links: [
+      {
+        label: "Visit site",
+        url: "https://www.blinkanalytics.in/",
+        primary: true,
+      },
+      {
+        label: "Serin",
+        url: "https://serin-ai.com/",
+      },
+      {
+        label: "Serin Analytics",
+        url: "https://analysis.serin-ai.com/",
+      },
+    ],
   },
   {
     role: "CP/DSA Lead",
     company: "Google Developer Group (GDG) On Campus, Nirma University",
     logo: "/gdg.jpg",
+    accentColor: "#f59e0b",
     period: "Sep 2025 – Dec 2026",
-    highlight:
-      "Led cloud campaigns, hackathons, and workshops while mentoring 100+ students in DSA and interview preparation.",
+    category: "club",
+    bullets: [
+      "Led cloud study campaigns, hackathons, and hands-on technical workshops across campus.",
+      "Mentored 100+ students in Competitive Programming, Data Structures & Algorithms, and technical interview preparation.",
+    ],
     softSkills: [
       "Leadership",
       "Mentoring",
       "Event Coordination",
       "Technical Workshops",
     ],
+    links: [
+      {
+        label: "Visit site",
+        url: "https://gdg.community.dev/gdg-on-campus-nirma-university-ahmedabad-india/",
+        primary: true,
+      },
+    ],
   },
   {
     role: "Core Committee Member",
     company: "Computer Society of India, Nirma University",
     logo: "/csi.jpg",
+    accentColor: "#10b981",
     period: "Dec 2023 – Sep 2025",
-    highlight:
-      "Helped organize HackNUthon 6.0 with 1,200+ participants and led the Creatives Team across major campus events.",
+    category: "club",
+    bullets: [
+      "Helped organize HackNUthon 6.0 with 1,200+ participants, coordinating logistics, sponsorships, and judging workflows.",
+      "Led the Creatives Team across flagship campus events, workshops, and society-wide technical initiatives.",
+    ],
     softSkills: [
       "Event Management",
       "Team Leadership",
       "Creative Direction",
       "Stakeholder Coordination",
+    ],
+    links: [
+      {
+        label: "Visit site",
+        url: "https://www.csi-nirma.in/",
+        primary: true,
+      },
     ],
   },
 ];
