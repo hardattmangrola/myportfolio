@@ -68,3 +68,30 @@ body {
     height: auto;
   }
 }
+
+@keyframes hero-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.hero-tunnel-container:hover .hero-marquee-track,
+.hero-tunnel-container:focus-within .hero-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-track {
+    animation: none;
+  }
+}

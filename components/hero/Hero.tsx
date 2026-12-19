@@ -1,7 +1,12 @@
 "use client";
 
 import { ArrowRight, FileText, Mail } from "lucide-react";
-import { PERSONAL_INFO, SOCIALS } from "@/data/portfolio";
+import {
+  INTRO_FACTS,
+  PERSONAL_INFO,
+  SOCIALS,
+  type IntroFact,
+} from "@/data/portfolio";
 import { GitHubCalendar } from "react-github-calendar";
 
 function GitHubIcon({ size = 18 }: { size?: number }) {
@@ -113,6 +118,40 @@ const SOCIAL_HOVER_STYLES: Record<string, string> = {
   x: "hover:border-[#38bdf8]/70 hover:bg-[#38bdf8]/15 hover:text-[#38bdf8]",
 };
 
+function IntroFactCard({ fact }: { fact: IntroFact }) {
+  return (
+    <article
+      className="flex min-h-[192px] w-[258px] shrink-0 flex-col justify-between rounded-2xl p-4 text-neutral-950 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.7)] transition-transform duration-300 hover:-translate-y-1 sm:w-[290px] sm:p-5"
+      style={{ backgroundColor: fact.bg }}
+    >
+      <div>
+        <p className="font-mono text-[10px] font-medium tracking-wide text-neutral-950/75">
+          {fact.index} / {fact.tag}
+        </p>
+        <h2 className="mt-2 text-base leading-[1.15] font-extrabold tracking-tight text-neutral-950 uppercase sm:text-lg">
+          {fact.title}
+        </h2>
+        <p className="mt-2 text-xs leading-relaxed text-neutral-950/80">
+          {fact.description}
+        </p>
+      </div>
+
+      <div className="mt-4 flex items-end gap-5 border-t border-neutral-950/15 pt-2.5">
+        {fact.stats.map((stat) => (
+          <div key={stat.label}>
+            <p className="text-[10px] font-medium text-neutral-950/70">
+              {stat.label}
+            </p>
+            <p className="mt-0.5 text-sm font-extrabold tracking-tight text-neutral-950">
+              {stat.value}
+            </p>
+          </div>
+        ))}
+      </div>
+    </article>
+  );
+}
+
 export default function Hero() {
   return (
     <section
@@ -130,14 +169,31 @@ export default function Hero() {
         </div>
       </div>
 
+      <h1 className="sr-only">
+        {PERSONAL_INFO.name} — {PERSONAL_INFO.role}
+      </h1>
+
       <p className="mb-4 font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase">
         // INTRO
       </p>
 
-      {/* Main Hero Headline */}
-      <h1 className="max-w-4xl text-3xl leading-tight font-semibold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-5xl">
-        {PERSONAL_INFO.heroTitle}
-      </h1>
+      {/* Marquee of Colored Fact Blocks */}
+      <div className="hero-tunnel-container relative w-full overflow-hidden py-2">
+        <div className="overflow-hidden">
+          <div className="hero-marquee-track py-1">
+            <div className="flex shrink-0 gap-4 pr-4">
+              {INTRO_FACTS.map((fact) => (
+                <IntroFactCard key={fact.index} fact={fact} />
+              ))}
+            </div>
+            <div aria-hidden="true" className="flex shrink-0 gap-4 pr-4">
+              {INTRO_FACTS.map((fact) => (
+                <IntroFactCard key={`${fact.index}-dup`} fact={fact} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* CTA Buttons */}
       <div className="mt-8 flex flex-wrap items-end gap-4">

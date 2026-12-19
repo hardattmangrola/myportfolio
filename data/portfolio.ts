@@ -20,6 +20,78 @@ export const PERSONAL_INFO = {
   copyrightYear: 2026,
 };
 
+export type IntroFact = {
+  index: string;
+  tag: string;
+  title: string;
+  description: string;
+  bg: string;
+  stats: { label: string; value: string }[];
+};
+
+export const INTRO_FACTS: IntroFact[] = [
+  {
+    index: "01",
+    tag: "Backend & Observability",
+    title: "80% Faster APIs at Blink Analytics",
+    description:
+      "Built Serin Analytics with fuzzy search and observability tooling, cutting latency from 500 ms to under 100 ms.",
+    bg: "#FF4D1A",
+    stats: [
+      { label: "latency drop", value: "500→<100 MS" },
+      { label: "core stack", value: "GCP · K8S" },
+    ],
+  },
+  {
+    index: "02",
+    tag: "Campus Mentorship",
+    title: "CP/DSA Lead at GDG On Campus",
+    description:
+      "Leading cloud campaigns, hackathons, and technical workshops at Nirma University while mentoring peers.",
+    bg: "#B8F500",
+    stats: [
+      { label: "students mentored", value: "100+" },
+      { label: "focus", value: "CP & DSA" },
+    ],
+  },
+  {
+    index: "03",
+    tag: "Leadership & Scale",
+    title: "HackNUthon 6.0 & Creatives Lead",
+    description:
+      "Helped organize CSI Nirma's flagship hackathon and led the Creatives Team across major campus initiatives.",
+    bg: "#1BB1FF",
+    stats: [
+      { label: "participants", value: "1,200+" },
+      { label: "chapter", value: "CSI NIRMA" },
+    ],
+  },
+  {
+    index: "04",
+    tag: "AI & Real-Time Systems",
+    title: "Shipping RAG, ML & Live Collab Apps",
+    description:
+      "Built TravelMind, CollabEditor with GraphQL sync, SolarNexus inverter forecasting, Talk2DB, and PixVerNet.",
+    bg: "#8364FF",
+    stats: [
+      { label: "featured apps", value: "6 BUILDS" },
+      { label: "collab sync", value: "<200 MS" },
+    ],
+  },
+  {
+    index: "05",
+    tag: "Open Source & Next",
+    title: "Merged PRs & Upcoming Power Intern",
+    description:
+      "Contributed merged pull requests to Crowdin, Prism, and Octopus, with Infosys Power Intern starting Jan 2027.",
+    bg: "#FFCA0A",
+    stats: [
+      { label: "merged PRs", value: "3 REPOS" },
+      { label: "jan 2027", value: "INFOSYS" },
+    ],
+  },
+];
+
 export const SOCIALS = [
   { platform: "Email", url: "mailto:hardattmangrola55@gmail.com" },
   { platform: "GitHub", url: "https://github.com/hardattmangrola" },
@@ -90,7 +162,6 @@ export const EXPERIENCES: Experience[] = [
     period: "May 2026 – July 2026",
     location: "Ahmedabad, Gujarat",
     category: "work",
-    defaultExpanded: true,
     bullets: [
       "Contributed to Serin (AI interview platform for hiring teams) and built Serin Analytics with fuzzy search and end-to-end observability tooling.",
       "Engineered backend and database query optimizations that reduced API latency by 80% (from 500 ms to <100 ms).",

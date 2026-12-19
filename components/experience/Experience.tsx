@@ -13,7 +13,7 @@ import { EXPERIENCES, type Experience } from "@/data/portfolio";
 function ExperienceRow({ exp }: { exp: Experience }) {
   const [isExpanded, setIsExpanded] = useState(Boolean(exp.defaultExpanded));
   const isSvgLogo = exp.logo.endsWith(".svg");
-  const tags = [...(exp.technologies ?? []), ...(exp.softSkills ?? [])];
+  // const tags = [...(exp.technologies ?? []), ...(exp.softSkills ?? [])];
 
   return (
     <div className="transition-all">
@@ -98,7 +98,7 @@ function ExperienceRow({ exp }: { exp: Experience }) {
             ))}
           </ul>
 
-          {tags.length > 0 && (
+          {/* {tags.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-1.5">
               {tags.map((tag) => (
                 <span
@@ -109,7 +109,7 @@ function ExperienceRow({ exp }: { exp: Experience }) {
                 </span>
               ))}
             </div>
-          )}
+          )} */}
 
           {exp.links && exp.links.length > 0 && (
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
