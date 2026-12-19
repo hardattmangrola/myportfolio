@@ -32,66 +32,65 @@ export type IntroFact = {
 export const INTRO_FACTS: IntroFact[] = [
   {
     index: "01",
-    tag: "Backend & Observability",
-    title: "80% Faster APIs at Blink Analytics",
+    tag: "Building & Shipping",
+    title: "Projects Built",
     description:
-      "Built Serin Analytics with fuzzy search and observability tooling, cutting latency from 500 ms to under 100 ms.",
+      "From AI-powered RAG platforms and real-time collaborative editors to backend systems and ML pipelines, I love turning ideas into working products.",
     bg: "#FF4D1A",
     stats: [
-      { label: "latency drop", value: "500→<100 MS" },
-      { label: "core stack", value: "GCP · K8S" },
+      { label: "projects built", value: "10+" },
+      { label: "domains", value: "AI · WEB · ML" },
     ],
   },
   {
     index: "02",
-    tag: "Campus Mentorship",
-    title: "CP/DSA Lead at GDG On Campus",
+    tag: "Currently Exploring",
+    title: "Learning Go & Agentic AI",
     description:
-      "Leading cloud campaigns, hackathons, and technical workshops at Nirma University while mentoring peers.",
+      "Exploring Go and Gin to understand backend engineering from first principles while diving deeper into autonomous agents, MCP, tool calling, and AI workflows.",
     bg: "#B8F500",
     stats: [
-      { label: "students mentored", value: "100+" },
-      { label: "focus", value: "CP & DSA" },
+      { label: "backend language", value: "GOLANG" },
+      { label: "exploring", value: "AGENTIC AI" },
     ],
   },
   {
     index: "03",
-    tag: "Leadership & Scale",
-    title: "HackNUthon 6.0 & Creatives Lead",
+    tag: "Community & Mentorship",
+    title: "Technical Lead at GDG On Campus",
     description:
-      "Helped organize CSI Nirma's flagship hackathon and led the Creatives Team across major campus initiatives.",
+      "Leading competitive programming initiatives, organizing technical workshops, and helping fellow Nirma students strengthen their problem-solving skills.",
     bg: "#1BB1FF",
     stats: [
-      { label: "participants", value: "1,200+" },
-      { label: "chapter", value: "CSI NIRMA" },
+      { label: "students mentored", value: "100+" },
+      { label: "focus", value: "CP · DSA" },
     ],
   },
   {
     index: "04",
-    tag: "AI & Real-Time Systems",
-    title: "Shipping RAG, ML & Live Collab Apps",
+    tag: "Industry Experience",
+    title: "Internships",
     description:
-      "Built TravelMind, CollabEditor with GraphQL sync, SolarNexus inverter forecasting, Talk2DB, and PixVerNet.",
+      "Worked on backend and database engineering at Blink Analytics, optimizing APIs and building production workflows. Set to begin my Infosys Specialist Programmer Power Intern journey in January 2027.",
     bg: "#8364FF",
     stats: [
-      { label: "featured apps", value: "6 BUILDS" },
-      { label: "collab sync", value: "<200 MS" },
+      { label: "internship experience", value: "BACKEND" },
+      { label: "upcoming", value: "JAN 2027" },
     ],
   },
   {
     index: "05",
-    tag: "Open Source & Next",
-    title: "Merged PRs & Upcoming Power Intern",
+    tag: "Research & Innovation",
+    title: "Published Research in Wireless Security",
     description:
-      "Contributed merged pull requests to Crowdin, Prism, and Octopus, with Infosys Power Intern starting Jan 2027.",
+      "Co-authored a peer-reviewed research paper on an LLM-driven framework for wireless security, exploring intelligent threat detection in ultra-reliable low-latency networks.",
     bg: "#FFCA0A",
     stats: [
-      { label: "merged PRs", value: "3 REPOS" },
-      { label: "jan 2027", value: "INFOSYS" },
+      { label: "published papers", value: "01" },
+      { label: "research area", value: "LLM · uRLLC" },
     ],
   },
 ];
-
 export const SOCIALS = [
   { platform: "Email", url: "mailto:hardattmangrola55@gmail.com" },
   { platform: "GitHub", url: "https://github.com/hardattmangrola" },

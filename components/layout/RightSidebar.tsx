@@ -63,7 +63,7 @@ export default function RightSidebar({
       className={`${
         isMobile
           ? "block border-t border-neutral-800 p-6 sm:p-8 xl:hidden"
-          : "xl:no-scrollbar hidden h-full shrink-0 overflow-y-auto border-l border-neutral-800 p-5 sm:p-6 xl:block 2xl:p-8"
+          : "no-scrollbar hidden h-full shrink-0 overflow-y-auto border-l border-neutral-800 p-5 sm:p-6 xl:block 2xl:p-8"
       }`}
     >
       <div className="space-y-6">
