@@ -5,8 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { GREETINGS } from "@/data/greetings";
 import "./welcome-animation.css";
 
-const GREETING_DURATION = 260; // ms per greeting
-const FADE_OUT_DURATION = 500; // ms for curtain exit
+const GREETING_DURATION = 480; // ms per greeting
+const FADE_OUT_DURATION = 600; // ms for curtain exit
 
 interface WelcomeAnimationProps {
   onComplete: () => void;
@@ -91,7 +91,7 @@ export default function WelcomeAnimation({
             initial={{ opacity: 0, y: 14, scale: 0.94, filter: "blur(6px)" }}
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: -14, scale: 1.04, filter: "blur(6px)" }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
+            transition={{ duration: 0.28, ease: "easeOut" }}
             lang={currentGreeting.lang}
             dir={currentGreeting.lang === "ar" ? "rtl" : "ltr"}
             className="welcome-greeting-wrapper"

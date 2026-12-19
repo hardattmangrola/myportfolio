@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import WelcomeAnimation from "./WelcomeAnimation";
 
 const SESSION_KEY = "portfolio_welcomed";
-const FALLBACK_TIMEOUT_MS = 4500;
+const FALLBACK_TIMEOUT_MS = 9000;
 
 export default function WelcomeWrapper({
   children,
