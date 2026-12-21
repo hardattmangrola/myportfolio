@@ -14,9 +14,9 @@ export const PERSONAL_INFO = {
     "I build thoughtful web experiences with modern tools and clean architecture.",
   heroDescription:
     "I'm a computer science student crafting fast, accessible products, robust backend services, and polished interactive interfaces.",
-  email: "hello@hardatt.dev",
+  email: "hardattmangrola55@gmail.com",
   resumeUrl:
-    "https://drive.google.com/file/d/1p7jfctgM8An1lVM1pQrs1FmKOpGfoEOp/view",
+    "https://drive.google.com/file/d/1OdFFhr_JBsO3JuGZOv0hcJ86EntTKa5C/view?usp=sharing",
   copyrightYear: 2026,
 };
 
@@ -257,44 +257,44 @@ export const SKILLS_LIST: {
   icon?: string;
   iconUrl?: string;
 }[] = [
-  { name: "C++", category: "backend", icon: "cplusplus" },
-  { name: "C", category: "backend", icon: "c" },
-  { name: "Python", category: "backend", icon: "python" },
-  { name: "Java", category: "backend", iconUrl: "/icons/java.svg" },
-  { name: "JavaScript", category: "frontend", icon: "javascript" },
-  { name: "TypeScript", category: "frontend", icon: "typescript" },
-  { name: "Node.js", category: "backend", icon: "nodedotjs" },
-  { name: "Express.js", category: "backend", iconUrl: "/icons/express.svg" },
-  { name: "FastAPI", category: "backend", icon: "fastapi" },
-  { name: "React", category: "frontend", icon: "react" },
-  { name: "Next.js", category: "frontend", icon: "nextdotjs" },
-  { name: "LangChain", category: "backend", icon: "langchain" },
-  { name: "PyTorch", category: "backend", icon: "pytorch" },
-  { name: "PostgreSQL", category: "backend", icon: "postgresql" },
-  { name: "MySQL", category: "backend", icon: "mysql" },
-  { name: "MongoDB", category: "backend", icon: "mongodb" },
-  {
-    name: "Pinecone (Vector Database)",
-    category: "backend",
-    iconUrl: "/icons/pinecone.svg",
-  },
-  {
-    name: "Amazon Web Services (AWS)",
-    category: "tools",
-    iconUrl: "/icons/aws.svg",
-  },
-  {
-    name: "Google Cloud Platform (GCP)",
-    category: "tools",
-    icon: "googlecloud",
-  },
-  { name: "Docker", category: "tools", icon: "docker" },
-  { name: "Kubernetes", category: "tools", icon: "kubernetes" },
-  { name: "Git", category: "tools", icon: "git" },
-  { name: "GitHub", category: "tools", iconUrl: "/icons/github.svg" },
-  { name: "Postman", category: "tools", icon: "postman" },
-  { name: "Figma", category: "tools", icon: "figma" },
-];
+    { name: "C++", category: "backend", icon: "cplusplus" },
+    { name: "C", category: "backend", icon: "c" },
+    { name: "Python", category: "backend", icon: "python" },
+    { name: "Java", category: "backend", iconUrl: "/icons/java.svg" },
+    { name: "JavaScript", category: "frontend", icon: "javascript" },
+    { name: "TypeScript", category: "frontend", icon: "typescript" },
+    { name: "Node.js", category: "backend", icon: "nodedotjs" },
+    { name: "Express.js", category: "backend", iconUrl: "/icons/express.svg" },
+    { name: "FastAPI", category: "backend", icon: "fastapi" },
+    { name: "React", category: "frontend", icon: "react" },
+    { name: "Next.js", category: "frontend", icon: "nextdotjs" },
+    { name: "LangChain", category: "backend", icon: "langchain" },
+    { name: "PyTorch", category: "backend", icon: "pytorch" },
+    { name: "PostgreSQL", category: "backend", icon: "postgresql" },
+    { name: "MySQL", category: "backend", icon: "mysql" },
+    { name: "MongoDB", category: "backend", icon: "mongodb" },
+    {
+      name: "Pinecone (Vector Database)",
+      category: "backend",
+      iconUrl: "/icons/pinecone.svg",
+    },
+    {
+      name: "Amazon Web Services (AWS)",
+      category: "tools",
+      iconUrl: "/icons/aws.svg",
+    },
+    {
+      name: "Google Cloud Platform (GCP)",
+      category: "tools",
+      icon: "googlecloud",
+    },
+    { name: "Docker", category: "tools", icon: "docker" },
+    { name: "Kubernetes", category: "tools", icon: "kubernetes" },
+    { name: "Git", category: "tools", icon: "git" },
+    { name: "GitHub", category: "tools", iconUrl: "/icons/github.svg" },
+    { name: "Postman", category: "tools", icon: "postman" },
+    { name: "Figma", category: "tools", icon: "figma" },
+  ];
 
 export const SERVICES = [
   {

@@ -41,60 +41,100 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const triggerTactileClick = useCallback(() => {
+  const getAudioContext = useCallback((): AudioContext | null => {
     try {
       const AudioCtx =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext?: typeof AudioContext })
           .webkitAudioContext;
-      if (!AudioCtx) return;
+      if (!AudioCtx) return null;
 
       if (!audioCtxRef.current) {
         audioCtxRef.current = new AudioCtx();
       }
-      const ctx = audioCtxRef.current;
+      return audioCtxRef.current;
+    } catch {
+      return null;
+    }
+  }, []);
 
-      if (ctx.state === "suspended") {
+  // Pre-warm and unlock AudioContext on the earliest user gesture
+  useEffect(() => {
+    const unlockAudio = () => {
+      const ctx = getAudioContext();
+      if (ctx && ctx.state === "suspended") {
         void ctx.resume();
       }
+    };
 
-      const now = ctx.currentTime;
+    window.addEventListener("pointerdown", unlockAudio, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener("keydown", unlockAudio, {
+      capture: true,
+      passive: true,
+    });
 
-      // Smooth soft-attack harmonic tap ("droplet / wood" aesthetic)
-      const osc = ctx.createOscillator();
-      const oscGain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(420, now);
-      osc.frequency.exponentialRampToValueAtTime(185, now + 0.032);
+    return () => {
+      window.removeEventListener("pointerdown", unlockAudio, { capture: true });
+      window.removeEventListener("keydown", unlockAudio, { capture: true });
+    };
+  }, [getAudioContext]);
 
-      oscGain.gain.setValueAtTime(0.0001, now);
-      oscGain.gain.linearRampToValueAtTime(0.048, now + 0.003);
-      oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
+  const scheduleTap = useCallback((ctx: AudioContext) => {
+    const now = ctx.currentTime;
 
-      osc.connect(oscGain);
-      oscGain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.04);
+    // Smooth soft-attack harmonic tap ("droplet / wood" aesthetic)
+    const osc = ctx.createOscillator();
+    const oscGain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(420, now);
+    osc.frequency.exponentialRampToValueAtTime(185, now + 0.032);
 
-      // Gentle airy harmonic overtone for subtle glassy sheen
-      const overtone = ctx.createOscillator();
-      const overtoneGain = ctx.createGain();
-      overtone.type = "triangle";
-      overtone.frequency.setValueAtTime(860, now);
-      overtone.frequency.exponentialRampToValueAtTime(420, now + 0.022);
+    oscGain.gain.setValueAtTime(0.0001, now);
+    oscGain.gain.linearRampToValueAtTime(0.048, now + 0.003);
+    oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
 
-      overtoneGain.gain.setValueAtTime(0.0001, now);
-      overtoneGain.gain.linearRampToValueAtTime(0.014, now + 0.002);
-      overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.024);
+    osc.connect(oscGain);
+    oscGain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.04);
 
-      overtone.connect(overtoneGain);
-      overtoneGain.connect(ctx.destination);
-      overtone.start(now);
-      overtone.stop(now + 0.026);
+    // Gentle airy harmonic overtone for subtle glassy sheen
+    const overtone = ctx.createOscillator();
+    const overtoneGain = ctx.createGain();
+    overtone.type = "triangle";
+    overtone.frequency.setValueAtTime(860, now);
+    overtone.frequency.exponentialRampToValueAtTime(420, now + 0.022);
+
+    overtoneGain.gain.setValueAtTime(0.0001, now);
+    overtoneGain.gain.linearRampToValueAtTime(0.014, now + 0.002);
+    overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.024);
+
+    overtone.connect(overtoneGain);
+    overtoneGain.connect(ctx.destination);
+    overtone.start(now);
+    overtone.stop(now + 0.026);
+  }, []);
+
+  const triggerTactileClick = useCallback(() => {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      if (ctx.state === "suspended") {
+        void ctx.resume().then(() => {
+          scheduleTap(ctx);
+        });
+        return;
+      }
+
+      scheduleTap(ctx);
     } catch {
       // Ignore Web Audio errors in unsupported environments
     }
-  }, []);
+  }, [getAudioContext, scheduleTap]);
 
   const playClick = useCallback(() => {
     if (isMutedRef.current) return;
